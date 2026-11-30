@@ -1,0 +1,14 @@
+{
+  "id": "kopi-senja",
+  "scenario": "pos-outage-cafe",
+  "users": 6,
+  "recommended": [
+    "pos-resilience",
+    "network-hygiene"
+  ],
+  "why": "Keeps the counter selling when the line or power drops, and removes the default router login and shared flat network.",
+  "basis": {
+    "type": "assumption",
+    "reason": "users is the headcount in the case-study profile; every staff member gets a licence where a control is priced per user."
+  }
+}

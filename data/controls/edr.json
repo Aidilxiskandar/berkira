@@ -1,0 +1,88 @@
+{
+  "id": "edr",
+  "name": "Business endpoint protection (EDR) on every PC",
+  "description": "A managed endpoint detection and response product on every office PC and laptop, such as Microsoft Defender for Business, with alerts going to someone who acts on them.",
+  "cost": {
+    "upfront": {
+      "min": 300,
+      "ml": 800,
+      "max": 2000,
+      "basis": {
+        "type": "assumption",
+        "reason": "Rolling it out to every device and removing old antivirus, half a day to two days of IT time."
+      }
+    },
+    "amortiseYears": {
+      "value": 3,
+      "basis": {
+        "type": "assumption",
+        "reason": "Setup work and equipment are written off over 3 years, a typical life for small-office IT kit."
+      }
+    },
+    "running": {
+      "min": 0,
+      "ml": 200,
+      "max": 600,
+      "basis": {
+        "type": "assumption",
+        "reason": "Time to look at alerts, an hour or two a month at most for a small office."
+      }
+    },
+    "perUserRunning": {
+      "min": 148,
+      "ml": 148,
+      "max": 180,
+      "basis": [
+        {
+          "type": "source",
+          "publisher": "Microsoft",
+          "title": "Microsoft Defender for Business (product and pricing page, US)",
+          "year": 2026,
+          "url": "https://www.microsoft.com/en-us/security/business/endpoint-security/microsoft-defender-business",
+          "checked": "2026-11-30",
+          "note": "USD 3.00 per user per month, paid yearly, which is RM148 a year. Converted at RM4.12 per USD (Bank Negara Malaysia rate, 30 Nov 2026; see data/sources.md). The US page says the product is not sold directly in some markets, so Malaysian buyers may go through a reseller."
+        },
+        {
+          "type": "assumption",
+          "reason": "Up to RM180 to allow for reseller margin, tax and exchange-rate moves."
+        }
+      ]
+    }
+  },
+  "effects": [
+    {
+      "threats": [
+        "ransomware"
+      ],
+      "target": "frequency.vulnerability",
+      "reduction": {
+        "min": 0.3,
+        "ml": 0.5,
+        "max": 0.7,
+        "basis": [
+          {
+            "type": "assumption",
+            "reason": "Blocks or flags many ransomware tools and the hands-on steps before encryption on PCs. Does not protect the NAS itself, which cannot run the agent. No independent study gives an SME-level figure."
+          }
+        ]
+      }
+    },
+    {
+      "threats": [
+        "data-breach"
+      ],
+      "target": "frequency.vulnerability",
+      "reduction": {
+        "min": 0.1,
+        "ml": 0.25,
+        "max": 0.4,
+        "basis": [
+          {
+            "type": "assumption",
+            "reason": "Helps where the attacker works through a clinic PC (malware, remote-access abuse). Does nothing for a webmail login from outside."
+          }
+        ]
+      }
+    }
+  ]
+}

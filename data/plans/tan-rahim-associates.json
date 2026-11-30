@@ -1,0 +1,15 @@
+{
+  "id": "tan-rahim-associates",
+  "scenario": "ransomware-accounting-firm",
+  "users": 12,
+  "recommended": [
+    "mfa",
+    "close-exposure",
+    "offline-backup"
+  ],
+  "why": "Fixes the three planted gaps that drive ransomware loss: no MFA, the internet-exposed NAS, and no offline backup.",
+  "basis": {
+    "type": "assumption",
+    "reason": "users is the headcount in the case-study profile; every staff member gets a licence where a control is priced per user."
+  }
+}

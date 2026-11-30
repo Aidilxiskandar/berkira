@@ -10,7 +10,7 @@ const sourced = readdirSync(DIR).filter((f) => f.endsWith('.json') && !f.startsW
 const SRC = { type: 'source', publisher: 'P', title: 'T', year: 2025, url: 'https://example.org/x', checked: '2026-11-30', note: 'n' };
 const ASM = { type: 'assumption', reason: 'A reason that is long enough to count.' };
 const minimal = () => ({
-  id: 'm', currency: 'MYR', company: { name: 'Co', staff: 3, basis: ASM },
+  id: 'm', threatClass: 'ransomware', currency: 'MYR', company: { name: 'Co', staff: 3, basis: ASM },
   frequency: { tef: { min: 1, ml: 2, max: 3, basis: ASM }, vulnerability: { min: 0.1, ml: 0.2, max: 0.3, basis: [SRC, ASM] } },
   primaryLoss: { min: 100, ml: 200, max: 300, basis: SRC },
 });

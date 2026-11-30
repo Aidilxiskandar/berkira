@@ -12,6 +12,7 @@
 // should list both: the source, and the assumption that did the scaling.
 
 import { validateScenario } from './fair.js';
+import { validateControl, THREATS } from './controls.js';
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const MIN_REASON = 20; // characters; "guess" is not a reason
@@ -75,6 +76,7 @@ export function validateSourcedScenario(s) {
   const errors = [];
   if (s.currency !== 'MYR') errors.push('currency must be "MYR"');
   if (!s.company || typeof s.company !== 'object' || !s.company.name) errors.push('company.name is required');
+  if (!THREATS.includes(s.threatClass)) errors.push(`threatClass must be one of ${THREATS.join(', ')}`);
   if (!s.frequency?.tef || !s.frequency?.vulnerability) {
     errors.push('frequency: sourced scenarios must use tef + vulnerability (so controls can act on vulnerability)');
   }
@@ -85,6 +87,40 @@ export function validateSourcedScenario(s) {
     throw err;
   }
   return s;
+}
+
+function fail(kind, id, errors) {
+  if (!errors.length) return;
+  const err = new Error(`${kind} "${id ?? '?'}":\n - ${errors.join('\n - ')}`);
+  err.details = errors;
+  throw err;
+}
+
+/** Control shape checks plus the sourcing rule (every cost and effect needs a basis). */
+export function validateSourcedControl(c) {
+  validateControl(c);
+  const errors = [];
+  if (!c.description) errors.push('description is required');
+  walk('', c, errors);
+  fail('Unsourced control', c.id, errors);
+  return c;
+}
+
+/**
+ * A plan: the recommended control set for one scenario.
+ * { id, scenario, users, recommended: [controlId...], basis }
+ */
+export function validatePlan(plan, { scenarioIds, controls }) {
+  const errors = [];
+  if (!plan.id) errors.push('id is required');
+  if (!scenarioIds.includes(plan.scenario)) errors.push(`scenario "${plan.scenario}" does not exist`);
+  if (!(Number.isInteger(plan.users) && plan.users >= 1)) errors.push('users must be a whole number, at least 1');
+  if (!Array.isArray(plan.recommended) || !plan.recommended.length) errors.push('recommended must list control ids');
+  const known = new Set(controls.map((c) => c.id));
+  for (const id of plan.recommended ?? []) if (!known.has(id)) errors.push(`unknown control "${id}"`);
+  walk('', plan, errors);
+  fail('Invalid plan', plan.id, errors);
+  return plan;
 }
 
 /** Every source entry in a scenario, de-duplicated by URL. */

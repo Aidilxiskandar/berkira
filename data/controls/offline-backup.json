@@ -1,0 +1,80 @@
+{
+  "id": "offline-backup",
+  "name": "Offline and cloud backups, with tested restores",
+  "description": "Nightly backup to cloud object storage with versioning or object lock, plus a rotated USB drive kept unplugged, and a restore test every quarter.",
+  "cost": {
+    "upfront": {
+      "min": 500,
+      "ml": 1200,
+      "max": 2500,
+      "basis": {
+        "type": "assumption",
+        "reason": "Two USB drives (RM300 to RM800), backup software setup and a first full restore test."
+      }
+    },
+    "amortiseYears": {
+      "value": 3,
+      "basis": {
+        "type": "assumption",
+        "reason": "Setup work and equipment are written off over 3 years, a typical life for small-office IT kit."
+      }
+    },
+    "running": {
+      "min": 400,
+      "ml": 900,
+      "max": 2000,
+      "basis": [
+        {
+          "type": "source",
+          "publisher": "Backblaze",
+          "title": "B2 Cloud Storage pricing",
+          "year": 2026,
+          "url": "https://www.backblaze.com/cloud-storage/pricing",
+          "checked": "2026-11-30",
+          "note": "B2 pay-as-you-go storage USD 6.95 per TB per month. For 1 to 4 TB that is about RM340 to RM1,370 a year. Converted at RM4.12 per USD (Bank Negara Malaysia rate, 30 Nov 2026; see data/sources.md)."
+        },
+        {
+          "type": "assumption",
+          "reason": "Plus about an hour a quarter for restore tests. Most likely 2 TB of data for a small office."
+        }
+      ]
+    }
+  },
+  "effects": [
+    {
+      "threats": [
+        "ransomware"
+      ],
+      "target": "primaryLoss",
+      "reduction": {
+        "min": 0.4,
+        "ml": 0.6,
+        "max": 0.8,
+        "basis": [
+          {
+            "type": "source",
+            "publisher": "CISA (US Cybersecurity and Infrastructure Security Agency)",
+            "title": "#StopRansomware Guide",
+            "year": 2023,
+            "url": "https://www.cisa.gov/stopransomware/ransomware-guide",
+            "checked": "2026-11-30",
+            "note": "Advises offline, encrypted backups that are tested regularly, because ransomware looks for and deletes or encrypts any backup it can reach."
+          },
+          {
+            "type": "source",
+            "publisher": "Sophos",
+            "title": "The State of Ransomware 2025 (press release)",
+            "year": 2025,
+            "url": "https://www.sophos.com/en-us/press/press-releases/2025/06/nearly-half-companies-opt-pay-ransom-sophos-report-finds",
+            "checked": "2026-11-30",
+            "note": "Only 54% of ransomware victims used backups to restore their data."
+          },
+          {
+            "type": "assumption",
+            "reason": "With a clean offline copy the firm restores in days instead of rebuilding for weeks or paying. Downtime and staff time remain, so primary loss falls 40% to 80%, not to zero. Stolen data (secondary loss) is not helped."
+          }
+        ]
+      }
+    }
+  ]
+}

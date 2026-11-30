@@ -1,0 +1,13 @@
+{
+  "id": "pusat-tuisyen-cemerlang",
+  "scenario": "lost-laptop-tuition-centre",
+  "users": 8,
+  "recommended": [
+    "disk-encryption"
+  ],
+  "why": "Encryption turns a lost laptop from a notifiable breach into a replacement cost. MFA on its own does not pay back in this scenario, though it still matters for the owner email account.",
+  "basis": {
+    "type": "assumption",
+    "reason": "users is the headcount in the case-study profile; every staff member gets a licence where a control is priced per user."
+  }
+}

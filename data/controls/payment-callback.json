@@ -1,0 +1,69 @@
+{
+  "id": "payment-callback",
+  "name": "Call-back rule for new bank details and payment changes",
+  "description": "Any new or changed bank account is confirmed by phoning the supplier on a number already on file, never one in the message, and a second person approves payments above a set amount.",
+  "cost": {
+    "upfront": {
+      "min": 0,
+      "ml": 150,
+      "max": 500,
+      "basis": {
+        "type": "assumption",
+        "reason": "Writing a one-page rule and building a supplier phone list."
+      }
+    },
+    "amortiseYears": {
+      "value": 3,
+      "basis": {
+        "type": "assumption",
+        "reason": "Setup work and equipment are written off over 3 years, a typical life for small-office IT kit."
+      }
+    },
+    "running": {
+      "min": 200,
+      "ml": 500,
+      "max": 1200,
+      "basis": {
+        "type": "assumption",
+        "reason": "Staff time for call-backs, a few minutes per change."
+      }
+    }
+  },
+  "effects": [
+    {
+      "threats": [
+        "bec"
+      ],
+      "target": "frequency.vulnerability",
+      "reduction": {
+        "min": 0.5,
+        "ml": 0.75,
+        "max": 0.9,
+        "basis": [
+          {
+            "type": "source",
+            "publisher": "National Cyber Security Centre (Ireland)",
+            "title": "Business Email Compromise guidance",
+            "year": 2025,
+            "url": "https://ncsc.gov.ie/pdfs/NCSC_BEC_Guidance.pdf",
+            "checked": "2026-11-30",
+            "note": "Recommends a strict call-back verification process for any change in bank details."
+          },
+          {
+            "type": "source",
+            "publisher": "UK Government (business.gov.uk)",
+            "title": "Avoiding online scams and fraud",
+            "year": 2026,
+            "url": "https://www.business.gov.uk/support/digital-technology-cyber-security/avoiding-online-scams-fraud/",
+            "checked": "2026-11-30",
+            "note": "Advises verifying who you are dealing with using known and trusted contact methods."
+          },
+          {
+            "type": "assumption",
+            "reason": "Guidance does not give an effect size. Assumes the rule is followed most of the time but is sometimes skipped under time pressure, hence 50% to 90%, not 100%."
+          }
+        ]
+      }
+    }
+  ]
+}

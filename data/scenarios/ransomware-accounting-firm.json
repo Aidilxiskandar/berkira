@@ -2,6 +2,7 @@
   "id": "ransomware-accounting-firm",
   "name": "Ransomware on the office NAS (Tan & Rahim Associates)",
   "threat": "Ransomware, with data theft, entering through the internet-exposed NAS or a phished mailbox without MFA",
+  "threatClass": "ransomware",
   "currency": "MYR",
   "fx": {
     "rmPerUsd": 4.12,

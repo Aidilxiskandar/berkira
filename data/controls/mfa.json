@@ -1,0 +1,129 @@
+{
+  "id": "mfa",
+  "name": "Multi-factor authentication on email and key accounts",
+  "description": "Turn on an authenticator-app second factor for every email, cloud, banking and social media account, and block legacy sign-in. Included in mainstream business email plans, so the cost is setup and support.",
+  "cost": {
+    "upfront": {
+      "min": 300,
+      "ml": 1000,
+      "max": 3000,
+      "basis": {
+        "type": "assumption",
+        "reason": "An IT helper for half a day to two days to enrol everyone, block legacy sign-in and set recovery codes. MFA itself is already included in common business email plans."
+      }
+    },
+    "amortiseYears": {
+      "value": 3,
+      "basis": {
+        "type": "assumption",
+        "reason": "Setup work and equipment are written off over 3 years, a typical life for small-office IT kit."
+      }
+    },
+    "running": {
+      "min": 0,
+      "ml": 300,
+      "max": 1000,
+      "basis": {
+        "type": "assumption",
+        "reason": "Help with lost phones and lockouts, a few hours a year."
+      }
+    }
+  },
+  "effects": [
+    {
+      "threats": [
+        "data-breach"
+      ],
+      "target": "frequency.vulnerability",
+      "reduction": {
+        "min": 0.4,
+        "ml": 0.6,
+        "max": 0.8,
+        "basis": [
+          {
+            "type": "source",
+            "publisher": "Microsoft Research (Meyer et al.)",
+            "title": "How effective is multifactor authentication at deterring cyberattacks? (arXiv 2305.00945)",
+            "year": 2023,
+            "url": "https://arxiv.org/abs/2305.00945",
+            "checked": "2026-11-30",
+            "note": "MFA reduced the risk of account compromise by 99.22% overall and 98.56% where credentials had leaked (Azure AD commercial accounts)."
+          },
+          {
+            "type": "assumption",
+            "reason": "The study measures account takeover only. At the clinic the shared webmail is the main way in, but the remote-access tool and old server are not fixed by MFA, so the effect on the whole scenario is put at 40% to 80%."
+          }
+        ]
+      }
+    },
+    {
+      "threats": [
+        "ransomware"
+      ],
+      "target": "frequency.vulnerability",
+      "reduction": {
+        "min": 0.15,
+        "ml": 0.3,
+        "max": 0.5,
+        "basis": [
+          {
+            "type": "source",
+            "publisher": "Microsoft Research (Meyer et al.)",
+            "title": "How effective is multifactor authentication at deterring cyberattacks? (arXiv 2305.00945)",
+            "year": 2023,
+            "url": "https://arxiv.org/abs/2305.00945",
+            "checked": "2026-11-30",
+            "note": "Same 99.22% account-compromise result."
+          },
+          {
+            "type": "assumption",
+            "reason": "A phished mailbox is one of two main routes in; the exposed NAS is the other and MFA does nothing for it. So only 15% to 50% of the scenario is cut."
+          }
+        ]
+      }
+    },
+    {
+      "threats": [
+        "bec"
+      ],
+      "target": "frequency.vulnerability",
+      "reduction": {
+        "min": 0.2,
+        "ml": 0.4,
+        "max": 0.6,
+        "basis": [
+          {
+            "type": "source",
+            "publisher": "Microsoft Research (Meyer et al.)",
+            "title": "How effective is multifactor authentication at deterring cyberattacks? (arXiv 2305.00945)",
+            "year": 2023,
+            "url": "https://arxiv.org/abs/2305.00945",
+            "checked": "2026-11-30",
+            "note": "Same 99.22% account-compromise result."
+          },
+          {
+            "type": "assumption",
+            "reason": "Stops attackers taking over the shop's own email and social accounts, but not fake invoices from lookalike or hacked supplier addresses."
+          }
+        ]
+      }
+    },
+    {
+      "threats": [
+        "device-loss"
+      ],
+      "target": "secondary.probability",
+      "reduction": {
+        "min": 0.05,
+        "ml": 0.15,
+        "max": 0.3,
+        "basis": [
+          {
+            "type": "assumption",
+            "reason": "A thief can use sessions already signed in, so MFA helps only once those sessions expire or are signed out. Small effect."
+          }
+        ]
+      }
+    }
+  ]
+}

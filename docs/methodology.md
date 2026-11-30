@@ -59,9 +59,40 @@ After 10,000 or more iterations we report:
 | P90 / P95 / P99 | 1-in-10, 1-in-20 and 1-in-100 bad years; use these for risk appetite and insurance |
 | Loss exceedance curve | For any amount, the chance that a year's loss is bigger than it |
 
-## 6. Known limits
+## 6. Controls and return on investment
+
+A **control** is something the business does or buys to lower risk, such as MFA, offline backups or a call-back rule for new bank details. Each control has:
+
+| Part | Meaning | Example |
+|---|---|---|
+| Upfront cost | One-off setup, written off over a few years | RM1,000 for an IT helper to turn on MFA, over 3 years |
+| Running cost | Yearly cost, fixed or per user | Endpoint protection at about RM148 per user per year |
+| Effects | Which part of a scenario it reduces, against which threats, and by how much | Vulnerability to ransomware × (1 − 30% to 50%) |
+
+Effects are ranges, because nobody knows exactly how well a control works at a given business. Every simulated year draws its own effectiveness. The control has good years and bad years, and that uncertainty shows up in the results.
+
+**Fair comparison.** We simulate each year twice, without and with the controls, using the same random draws for the threat. If the control removes an event, the other events in that year stay exactly the same. The difference between the two runs is the control's effect, not luck. (See [ADR 0003](adr/0003-controls-and-paired-comparison.md).)
+
+**What we report:**
+
+| Output | Meaning |
+|---|---|
+| Risk reduction | Expected annual loss before, minus after |
+| P95 before and after | How much better the 1-in-20 bad year gets |
+| ROSI | Return on security investment: (risk reduction − annual cost) ÷ annual cost. 3× means each RM1 spent avoids RM4 of expected loss |
+| Payback | Upfront cost ÷ (risk reduction − running cost), in years |
+| Pays for itself in a year | Share of simulated years where the loss avoided that year is at least that year's cost |
+| Avoided loss P10 / P50 / P90 | The spread of the yearly benefit |
+
+Read the last two carefully. In most years nothing happens, so the median benefit is often RM0 and the control "pays for itself" in only a minority of years. That isn't a flaw. Security spending works like insurance, and its value comes from the bad years. ROSI averages over all years, and P95 shows the bad year.
+
+**Transfer versus reduction.** Cyber insurance doesn't make an attack less likely. It is modelled as reducing primary and secondary loss, the share the insurer pays after the excess. Fines that may not be insurable are why the reduction stays well below 100%.
+
+## 7. Known limits
 
 - **Garbage in, garbage out.** The model is only as good as its estimates. That's why Phase 2 cites a source for every benchmark and labels every assumption.
 - Inputs are treated as **independent**. In reality frequency and cost can move together (attacks on bigger targets cost more). Correlation is a possible later extension.
 - Scenarios are simulated **separately**. Adding them up for a whole-company view assumes they're independent too.
+- Control effects are independent of each other. In practice, controls set up by the same careful IT provider tend to work better together.
+- Most control effect sizes are assumptions. Few studies measure them for small businesses (see `data/controls/`). Where a study exists it is cited, and it sometimes points down: annual phishing training showed no measurable effect in a large randomised study.
 - Results are estimates for decision support, not predictions.

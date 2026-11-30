@@ -1,0 +1,15 @@
+{
+  "id": "klinik-damai-sentosa",
+  "scenario": "pdpa-breach-gp-clinic",
+  "users": 9,
+  "recommended": [
+    "mfa",
+    "close-exposure",
+    "network-hygiene"
+  ],
+  "why": "Closes both main routes to patient records: the shared webmail without 2-step verification and the always-on vendor remote access.",
+  "basis": {
+    "type": "assumption",
+    "reason": "users is the headcount in the case-study profile; every staff member gets a licence where a control is priced per user."
+  }
+}

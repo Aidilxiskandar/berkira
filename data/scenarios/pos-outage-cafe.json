@@ -2,6 +2,7 @@
   "id": "pos-outage-cafe",
   "name": "POS and payments outage at the counter (Kopi Senja)",
   "threat": "The cloud POS tablet cannot take orders or card/QR payments: internet or router failure, a takeover of the router (default admin login), a tablet fault, or a POS vendor outage",
+  "threatClass": "outage",
   "currency": "MYR",
   "fx": {
     "rmPerUsd": 4.12,

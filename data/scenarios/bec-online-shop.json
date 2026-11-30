@@ -2,6 +2,7 @@
   "id": "bec-online-shop",
   "name": "Fake supplier invoice / changed bank details (Rumah Batik Lestari)",
   "threat": "Business email compromise: an email or chat that looks like a regular supplier asks for payment to a new bank account",
+  "threatClass": "bec",
   "currency": "MYR",
   "fx": {
     "rmPerUsd": 4.12,

@@ -1,0 +1,14 @@
+{
+  "id": "rumah-batik-lestari",
+  "scenario": "bec-online-shop",
+  "users": 4,
+  "recommended": [
+    "payment-callback",
+    "mfa"
+  ],
+  "why": "A call-back rule stops most diverted payments; MFA stops takeover of the shop accounts with shared, reused passwords.",
+  "basis": {
+    "type": "assumption",
+    "reason": "users is the headcount in the case-study profile; every staff member gets a licence where a control is priced per user."
+  }
+}

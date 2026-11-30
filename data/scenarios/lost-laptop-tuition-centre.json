@@ -2,6 +2,7 @@
   "id": "lost-laptop-tuition-centre",
   "name": "Lost or stolen laptop with student data (Pusat Tuisyen Cemerlang)",
   "threat": "A tutor or admin laptop, unencrypted and signed in to the registration spreadsheet and email, is lost or stolen",
+  "threatClass": "device-loss",
   "currency": "MYR",
   "fx": {
     "rmPerUsd": 4.12,

@@ -1,0 +1,85 @@
+{
+  "id": "network-hygiene",
+  "name": "Separate guest Wi-Fi and change default logins",
+  "description": "Put customers on a guest network, change the router and CCTV recorder default passwords, turn off remote access that is not needed, and remove former staff from the POS.",
+  "cost": {
+    "upfront": {
+      "min": 150,
+      "ml": 400,
+      "max": 1000,
+      "basis": {
+        "type": "assumption",
+        "reason": "A router that supports a guest network, if the ISP router does not, plus an afternoon of setup."
+      }
+    },
+    "amortiseYears": {
+      "value": 3,
+      "basis": {
+        "type": "assumption",
+        "reason": "Setup work and equipment are written off over 3 years, a typical life for small-office IT kit."
+      }
+    },
+    "running": {
+      "min": 0,
+      "ml": 100,
+      "max": 300,
+      "basis": {
+        "type": "assumption",
+        "reason": "Checking logins when staff leave."
+      }
+    }
+  },
+  "effects": [
+    {
+      "threats": [
+        "outage"
+      ],
+      "target": "frequency.tef",
+      "reduction": {
+        "min": 0.05,
+        "ml": 0.15,
+        "max": 0.3,
+        "basis": [
+          {
+            "type": "assumption",
+            "reason": "Removes outages caused by tampering with the router or network from the guest Wi-Fi. Most outages are not attacks, so the effect is small."
+          }
+        ]
+      }
+    },
+    {
+      "threats": [
+        "outage"
+      ],
+      "target": "secondary.probability",
+      "reduction": {
+        "min": 0.2,
+        "ml": 0.4,
+        "max": 0.6,
+        "basis": [
+          {
+            "type": "assumption",
+            "reason": "An outage is less likely to come with exposed CCTV or customer data when the network is split and default logins are gone."
+          }
+        ]
+      }
+    },
+    {
+      "threats": [
+        "data-breach"
+      ],
+      "target": "frequency.vulnerability",
+      "reduction": {
+        "min": 0.05,
+        "ml": 0.1,
+        "max": 0.2,
+        "basis": [
+          {
+            "type": "assumption",
+            "reason": "Removing shared and default logins at the clinic closes some easy routes, but not the main two."
+          }
+        ]
+      }
+    }
+  ]
+}

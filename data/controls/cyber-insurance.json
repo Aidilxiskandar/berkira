@@ -1,0 +1,89 @@
+{
+  "id": "cyber-insurance",
+  "name": "Small-business cyber insurance",
+  "description": "A policy covering incident response, data restoration, breach notification, third-party claims and, sometimes, social-engineering fraud. Transfers part of the loss rather than preventing it.",
+  "cost": {
+    "upfront": {
+      "min": 0,
+      "ml": 0,
+      "max": 0,
+      "basis": {
+        "type": "assumption",
+        "reason": "No setup cost; the premium is the running cost."
+      }
+    },
+    "amortiseYears": {
+      "value": 1,
+      "basis": {
+        "type": "assumption",
+        "reason": "Nothing to write off, so one year is used."
+      }
+    },
+    "running": {
+      "min": 1500,
+      "ml": 3500,
+      "max": 8000,
+      "basis": {
+        "type": "assumption",
+        "reason": "No published premium for Malaysian small-business cyber policies was found; insurers quote case by case. RM1,500 to RM8,000 a year is a placeholder to replace with a broker quote. Personal cyber policies at around RM100 to RM150 a year are not comparable."
+      }
+    }
+  },
+  "effects": [
+    {
+      "threats": [
+        "ransomware",
+        "data-breach",
+        "bec",
+        "device-loss"
+      ],
+      "target": "secondary.loss",
+      "reduction": {
+        "min": 0.3,
+        "ml": 0.5,
+        "max": 0.7,
+        "basis": [
+          {
+            "type": "assumption",
+            "reason": "Pays a share of claims, legal and notification costs after the excess. Regulator fines may not be insurable, and sub-limits apply, so 30% to 70%, not 100%."
+          }
+        ]
+      }
+    },
+    {
+      "threats": [
+        "ransomware",
+        "data-breach"
+      ],
+      "target": "primaryLoss",
+      "reduction": {
+        "min": 0.1,
+        "ml": 0.3,
+        "max": 0.5,
+        "basis": [
+          {
+            "type": "assumption",
+            "reason": "Covers forensics, restoration and some business interruption after the excess and waiting period."
+          }
+        ]
+      }
+    },
+    {
+      "threats": [
+        "bec"
+      ],
+      "target": "primaryLoss",
+      "reduction": {
+        "min": 0,
+        "ml": 0.2,
+        "max": 0.5,
+        "basis": [
+          {
+            "type": "assumption",
+            "reason": "Social-engineering fraud cover is often excluded or has a low sub-limit, so a diverted payment may be only partly paid back."
+          }
+        ]
+      }
+    }
+  ]
+}

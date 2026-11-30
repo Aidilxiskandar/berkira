@@ -1,0 +1,71 @@
+{
+  "id": "phishing-training",
+  "name": "Annual phishing awareness training",
+  "description": "A yearly online course and simulated phishing emails for all staff.",
+  "cost": {
+    "upfront": {
+      "min": 0,
+      "ml": 0,
+      "max": 0,
+      "basis": {
+        "type": "assumption",
+        "reason": "Subscription service, no setup cost assumed."
+      }
+    },
+    "amortiseYears": {
+      "value": 1,
+      "basis": {
+        "type": "assumption",
+        "reason": "Nothing to write off, so one year is used."
+      }
+    },
+    "running": {
+      "min": 200,
+      "ml": 400,
+      "max": 1000,
+      "basis": {
+        "type": "assumption",
+        "reason": "Staff time away from work for the course, about an hour per person per year."
+      }
+    },
+    "perUserRunning": {
+      "min": 30,
+      "ml": 60,
+      "max": 150,
+      "basis": {
+        "type": "assumption",
+        "reason": "Typical small-business awareness platforms cost a few ringgit per user per month. No Malaysian price list verified."
+      }
+    }
+  },
+  "effects": [
+    {
+      "threats": [
+        "ransomware",
+        "bec",
+        "data-breach"
+      ],
+      "target": "frequency.vulnerability",
+      "reduction": {
+        "min": 0,
+        "ml": 0.03,
+        "max": 0.1,
+        "basis": [
+          {
+            "type": "source",
+            "publisher": "UC San Diego",
+            "title": "Cybersecurity training programs don't prevent employees from falling for phishing scams",
+            "year": 2025,
+            "url": "https://today.ucsd.edu/story/cybersecurity-training-programs-dont-prevent-employees-from-falling-for-phishing-scams",
+            "checked": "2026-11-30",
+            "note": "Randomised study of 19,500+ employees: no significant link between recently completed annual training and falling for phishing; embedded training made little difference either."
+          },
+          {
+            "type": "assumption",
+            "reason": "Set to 0% to 10% (most likely 3%) to reflect that evidence. Training can still matter for a reporting culture, which this model does not capture."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "disk-encryption",
+  "name": "Full-disk encryption and remote sign-out",
+  "description": "BitLocker or FileVault on every laptop that holds centre data, a rule that tutors do not sync the registration sheet to personal devices, and a checklist to sign out all sessions when a device goes missing.",
+  "cost": {
+    "upfront": {
+      "min": 300,
+      "ml": 800,
+      "max": 2500,
+      "basis": {
+        "type": "assumption",
+        "reason": "Setting up encryption and storing recovery keys. The top of the range covers upgrading a laptop to an edition that includes disk encryption."
+      }
+    },
+    "amortiseYears": {
+      "value": 3,
+      "basis": {
+        "type": "assumption",
+        "reason": "Setup work and equipment are written off over 3 years, a typical life for small-office IT kit."
+      }
+    },
+    "running": {
+      "min": 0,
+      "ml": 150,
+      "max": 500,
+      "basis": {
+        "type": "assumption",
+        "reason": "Checking new devices and handling a forgotten recovery key now and then."
+      }
+    }
+  },
+  "effects": [
+    {
+      "threats": [
+        "device-loss"
+      ],
+      "target": "frequency.vulnerability",
+      "reduction": {
+        "min": 0.5,
+        "ml": 0.75,
+        "max": 0.9,
+        "basis": [
+          {
+            "type": "source",
+            "publisher": "Jabatan Perlindungan Data Peribadi (JPDP)",
+            "title": "Personal Data Protection Guideline: Data Breach Notification, v1.0",
+            "year": 2025,
+            "url": "https://www.pdp.gov.my/wp-content/uploads/2025/08/GP_DBN_ENG.pdf",
+            "checked": "2026-11-30",
+            "note": "Lists losing a laptop with unencrypted personal data as a breach, and gives theft of an encrypted laptop as an example that does not need notifying."
+          },
+          {
+            "type": "assumption",
+            "reason": "Not 100%, because tutors' personal laptops may not all be covered and a laptop stolen while unlocked is still exposed."
+          }
+        ]
+      }
+    }
+  ]
+}

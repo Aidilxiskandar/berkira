@@ -1,0 +1,68 @@
+{
+  "id": "pos-resilience",
+  "name": "Backup internet, UPS and a paper fallback for the counter",
+  "description": "A 4G router or hotspot that takes over when the line drops, a small UPS for the router and POS tablet, and a printed routine for taking orders and cash or QR payments offline.",
+  "cost": {
+    "upfront": {
+      "min": 400,
+      "ml": 800,
+      "max": 1500,
+      "basis": {
+        "type": "assumption",
+        "reason": "A 4G router (RM200 to RM600), a small UPS (RM200 to RM600) and an hour of staff briefing."
+      }
+    },
+    "amortiseYears": {
+      "value": 3,
+      "basis": {
+        "type": "assumption",
+        "reason": "Setup work and equipment are written off over 3 years, a typical life for small-office IT kit."
+      }
+    },
+    "running": {
+      "min": 300,
+      "ml": 500,
+      "max": 900,
+      "basis": {
+        "type": "assumption",
+        "reason": "A prepaid or postpaid data plan for the backup line, RM25 to RM75 a month."
+      }
+    }
+  },
+  "effects": [
+    {
+      "threats": [
+        "outage"
+      ],
+      "target": "frequency.vulnerability",
+      "reduction": {
+        "min": 0.4,
+        "ml": 0.6,
+        "max": 0.8,
+        "basis": [
+          {
+            "type": "assumption",
+            "reason": "Internet and power drops are most of the disruptive events, and the backup line and UPS keep the counter working through most of them. Tablet faults and POS vendor outages remain."
+          }
+        ]
+      }
+    },
+    {
+      "threats": [
+        "outage"
+      ],
+      "target": "primaryLoss",
+      "reduction": {
+        "min": 0.2,
+        "ml": 0.35,
+        "max": 0.5,
+        "basis": [
+          {
+            "type": "assumption",
+            "reason": "When an outage still happens, the paper routine keeps cash and QR sales going, so less is lost per hour."
+          }
+        ]
+      }
+    }
+  ]
+}

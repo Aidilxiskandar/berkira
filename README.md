@@ -34,12 +34,13 @@ Ransomware on the main office PC (illustrative)  (10,000 simulated years, seed 2
 ## Quick start
 
 ```bash
-npm test                    # 35 tests (engine + scenario sourcing), no dependencies
+npm test                    # 48 tests (engine, sourcing, controls and ROI), no dependencies
 npm run run:example         # simulate the illustrative example
 npm run run:all             # summary table of the five sourced scenarios
+npm run roi                 # before/after and ROSI for each company's recommended controls
 python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 npm run crosscheck          # JS vs numpy agreement report (example)
-npm run crosscheck:all      # validate, summarise and cross-check every scenario
+npm run crosscheck:all      # cross-check every scenario, before and after controls
 ```
 
 Requires Node 20+ (Python 3.10+ for the cross-check only).
@@ -50,7 +51,7 @@ Requires Node 20+ (Python 3.10+ for the cross-check only).
 |---|---|---|
 | 1. Engine | FAIR model, distributions, Monte Carlo, stats, tests, numpy cross-check | ✅ Done |
 | 2. Scenarios | Five Malaysian SME scenarios (ransomware, BEC, PDPA breach, POS outage, lost laptop), every number sourced or labelled an assumption, enforced by tests | ✅ Done |
-| 3. Controls & ROI | Before/after risk for controls; return on security investment | ⏳ |
+| 3. Controls & ROI | 11 controls with sourced costs and effects, paired before/after simulation, ROSI and payback per company, numpy cross-check of treated runs | ✅ Done |
 | 4. Dashboard | Browser app: loss exceedance curve, risk register, executive report | ⏳ |
 | 5. Integrations | Inputs from PhishGuard (click rates), SME Compliance Toolkit (gaps), Home SOC Lab (incidents) | ⏳ |
 
@@ -68,10 +69,25 @@ Five fictional businesses from the SME Compliance Toolkit case studies, one thre
 
 Each input has a `basis`: a cited source (publisher, title, year, URL, date checked) or an assumption with its reason. PDPA penalties are taken from JPDP's official reprint of Act 709. See [data/sources.md](data/sources.md) for every source and the weak spots.
 
+## What the controls are worth
+
+The recommended control set for each company, from `npm run roi` (100,000 paired years, seed 20261130). All figures in RM a year.
+
+| Company | Controls | Cost | Expected loss before → after | 1-in-20 year before → after | ROSI |
+|---|---|---|---|---|---|
+| Accounting firm | MFA + close exposed services + offline backups | 3,672 | 38,325 → 8,538 | 254,716 → 29,344 | 7.1× |
+| GP clinic | MFA + close exposed services + network hygiene | 2,509 | 23,964 → 5,770 | 114,031 → 0 | 6.3× |
+| Tuition centre | Full-disk encryption | 517 | 4,572 → 1,227 | 36,943 → 2,881 | 5.5× |
+| Online shop | Payment call-back rule + MFA | 1,400 | 4,074 → 626 | 29,275 → 0 | 1.5× |
+| Cafe | Backup internet/UPS + network hygiene | 1,086 | 2,991 → 650 | 8,131 → 2,631 | 1.2× |
+
+ROSI = (risk reduction − cost) ÷ cost. A P95 of 0 after means that, with the controls, fewer than 1 year in 20 has any loss at all. The "before" figures differ slightly from the Scenarios table above, because this table uses a paired sampler and more simulated years (see [ADR 0003](docs/adr/0003-controls-and-paired-comparison.md)). Ranked on their own, MFA, closing exposed services and backups come out on top. Annual phishing training and cyber insurance rank near the bottom, because the evidence for training is weak and the insurance premium is an unverified placeholder.
+
 ## Docs
 
 - [Methodology](docs/methodology.md): the model in plain language
 - [Sources](data/sources.md): every public source and what it was used for
+- [Controls](data/controls/) and [plans](data/plans/): costs, effects and the recommended set per company
 - [Architecture decisions](docs/adr/)
 
 ## Scope and honesty

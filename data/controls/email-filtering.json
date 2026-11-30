@@ -1,0 +1,78 @@
+{
+  "id": "email-filtering",
+  "name": "Advanced email filtering",
+  "description": "An add-on filter that checks links and attachments and flags lookalike sender domains, on top of the basic spam filter in the email plan.",
+  "cost": {
+    "upfront": {
+      "min": 0,
+      "ml": 200,
+      "max": 500,
+      "basis": {
+        "type": "assumption",
+        "reason": "Turning on and tuning policies, a few hours."
+      }
+    },
+    "amortiseYears": {
+      "value": 3,
+      "basis": {
+        "type": "assumption",
+        "reason": "Setup work and equipment are written off over 3 years, a typical life for small-office IT kit."
+      }
+    },
+    "running": {
+      "min": 0,
+      "ml": 0,
+      "max": 0,
+      "basis": {
+        "type": "assumption",
+        "reason": "No running cost beyond the per-user licence."
+      }
+    },
+    "perUserRunning": {
+      "min": 60,
+      "ml": 100,
+      "max": 180,
+      "basis": {
+        "type": "assumption",
+        "reason": "About RM5 to RM15 per user per month for an add-on filter. No Malaysian price list was verified, so this is an assumption."
+      }
+    }
+  },
+  "effects": [
+    {
+      "threats": [
+        "bec"
+      ],
+      "target": "frequency.tef",
+      "reduction": {
+        "min": 0.1,
+        "ml": 0.25,
+        "max": 0.4,
+        "basis": [
+          {
+            "type": "assumption",
+            "reason": "Catches some fake invoices and lookalike domains before a person sees them. Messages from a genuinely hacked supplier mailbox still get through."
+          }
+        ]
+      }
+    },
+    {
+      "threats": [
+        "ransomware",
+        "data-breach"
+      ],
+      "target": "frequency.tef",
+      "reduction": {
+        "min": 0.05,
+        "ml": 0.15,
+        "max": 0.3,
+        "basis": [
+          {
+            "type": "assumption",
+            "reason": "Removes some phishing that leads to stolen logins or malware. Does nothing for attacks on exposed services."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@
   "id": "pdpa-breach-gp-clinic",
   "name": "Patient data breach reported under the PDPA (Klinik Damai Sentosa)",
   "threat": "Theft of patient records through the shared webmail (no 2-step verification) or the always-on vendor remote-access tool",
+  "threatClass": "data-breach",
   "currency": "MYR",
   "fx": {
     "rmPerUsd": 4.12,

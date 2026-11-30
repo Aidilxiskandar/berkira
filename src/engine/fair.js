@@ -23,6 +23,11 @@ export const DEFAULTS = Object.freeze({ iterations: 10000, seed: 20261130 });
 const MAX_ITERATIONS = 1_000_000;
 const MAX_LEF = 10_000;
 
+/** Parts of a scenario a control can reduce (see src/engine/controls.js). */
+export const TARGETS = Object.freeze([
+  'frequency.tef', 'frequency.vulnerability', 'primaryLoss', 'secondary.probability', 'secondary.loss',
+]);
+
 /** Throws a readable error if a scenario is malformed. Returns the scenario. */
 export function validateScenario(s) {
   const errors = [];
@@ -66,6 +71,16 @@ export function validateScenario(s) {
     checkRange('secondary.loss', s.secondary.loss);
   }
 
+  if (s.treatments !== undefined) {
+    if (!Array.isArray(s.treatments)) errors.push('treatments must be a list');
+    else s.treatments.forEach((tr, i) => {
+      const path = `treatments[${i}]`;
+      if (!TARGETS.includes(tr?.target)) errors.push(`${path}: target must be one of ${TARGETS.join(', ')}`);
+      if (tr?.target?.startsWith('secondary') && !s.secondary) errors.push(`${path}: scenario has no secondary loss`);
+      checkRange(`${path}.reduction`, tr?.reduction, { probability: true });
+    });
+  }
+
   const lefMax = f.lef
     ? (f.lef.max ?? f.lef.p95 * 10)
     : (f.tef?.max ?? f.tef?.p95 * 10) * (f.vulnerability?.max ?? 1);
@@ -84,10 +99,30 @@ export function validateScenario(s) {
 /** Expected annual loss computed directly from the input means (no simulation). */
 export function analyticEAL(s) {
   const f = s.frequency;
-  const lef = f.lef ? meanOf(f.lef) : meanOf(f.tef) * meanOf(f.vulnerability);
-  let perEvent = meanOf(s.primaryLoss);
-  if (s.secondary) perEvent += meanOf(s.secondary.probability) * meanOf(s.secondary.loss);
+  const m = meanMultipliers(s);
+  const lef = (f.lef ? meanOf(f.lef) : meanOf(f.tef) * meanOf(f.vulnerability)) * m['frequency.tef'] * m['frequency.vulnerability'];
+  let perEvent = meanOf(s.primaryLoss) * m.primaryLoss;
+  if (s.secondary) {
+    perEvent += meanOf(s.secondary.probability) * m['secondary.probability'] * meanOf(s.secondary.loss) * m['secondary.loss'];
+  }
   return lef * perEvent;
+}
+
+// Expected (1 - reduction) per target. Reductions are independent draws, so means multiply.
+function meanMultipliers(s) {
+  const m = Object.fromEntries(TARGETS.map((k) => [k, 1]));
+  for (const tr of s.treatments ?? []) m[tr.target] *= 1 - meanOf(tr.reduction);
+  return m;
+}
+
+/**
+ * Draw this year's control effects. Returns multipliers (1 - reduction) per target.
+ * Exported so compare() in controls.js uses exactly the same rule.
+ */
+export function drawMultipliers(rng, treatments) {
+  const m = { 'frequency.tef': 1, 'frequency.vulnerability': 1, primaryLoss: 1, 'secondary.probability': 1, 'secondary.loss': 1 };
+  for (const tr of treatments) m[tr.target] *= 1 - sample(rng, tr.reduction);
+  return m;
 }
 
 /**
@@ -110,16 +145,23 @@ export function simulate(scenario, opts = {}) {
   const primary = new Float64Array(iterations);
   const secondary = new Float64Array(iterations);
 
+  const treatments = scenario.treatments ?? [];
+  const none = drawMultipliers(rng, []); // all 1, draws nothing
+
   for (let i = 0; i < iterations; i++) {
-    const lef = f.lef ? sample(rng, f.lef) : sample(rng, f.tef) * sample(rng, f.vulnerability);
+    let lef = f.lef ? sample(rng, f.lef) : sample(rng, f.tef) * sample(rng, f.vulnerability);
+    // Control effectiveness is drawn once per simulated year (ADR 0003).
+    // With no treatments nothing extra is drawn, so untreated results are unchanged.
+    const m = treatments.length ? drawMultipliers(rng, treatments) : none;
+    lef *= m['frequency.tef'] * m['frequency.vulnerability'];
     const n = samplePoisson(rng, lef);
     let p = 0;
     let q = 0;
     for (let e = 0; e < n; e++) {
-      p += sample(rng, scenario.primaryLoss);
+      p += sample(rng, scenario.primaryLoss) * m.primaryLoss;
       if (scenario.secondary) {
-        const chance = sample(rng, scenario.secondary.probability);
-        if (rng.random() < chance) q += sample(rng, scenario.secondary.loss);
+        const chance = sample(rng, scenario.secondary.probability) * m['secondary.probability'];
+        if (rng.random() < chance) q += sample(rng, scenario.secondary.loss) * m['secondary.loss'];
       }
     }
     events[i] = n;
