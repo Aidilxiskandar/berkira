@@ -1,0 +1,140 @@
+{
+  "id": "bec-online-shop",
+  "name": "Fake supplier invoice / changed bank details (Rumah Batik Lestari)",
+  "threat": "Business email compromise: an email or chat that looks like a regular supplier asks for payment to a new bank account",
+  "currency": "MYR",
+  "fx": {
+    "rmPerUsd": 4.12,
+    "basis": {
+      "type": "source",
+      "publisher": "Bank Negara Malaysia",
+      "title": "Exchange rate API, USD (public endpoint)",
+      "year": 2026,
+      "url": "https://api.bnm.gov.my/public/exchange-rate/USD",
+      "checked": "2026-11-30",
+      "note": "On 2026-11-30 (11:30 session) USD buying 4.1060, selling 4.1310. Scenarios use RM4.12 per USD, rounded mid."
+    }
+  },
+  "company": {
+    "name": "Rumah Batik Lestari (fictional)",
+    "sector": "Online shop, handmade batik",
+    "location": "Kota Bharu",
+    "staff": 4,
+    "annualRevenue": 600000,
+    "recordsHeld": 15000,
+    "basis": {
+      "type": "assumption",
+      "reason": "Fictional company from the SME Compliance Toolkit case studies (03-rumah-batik-lestari.md). Headcount and records come from that profile; revenue is not in the profile, so it is an assumption sized for a business of this type and headcount in Malaysia."
+    },
+    "relevantGaps": [
+      "Shared logins with reused passwords",
+      "2-step verification off on the main social account",
+      "Former freelancer still has admin",
+      "No check on changed bank details"
+    ]
+  },
+  "frequency": {
+    "tef": {
+      "min": 1,
+      "ml": 4,
+      "max": 12,
+      "basis": [
+        {
+          "type": "source",
+          "publisher": "The Vibes (reporting Kaspersky)",
+          "title": "Malaysia suffers RM7.5 million losses from business email compromise since 2023",
+          "year": 2025,
+          "url": "https://www.thevibes.com/articles/lifestyles/110211/malaysia-suffers-rm7.5-million-losses-from-business-email-compromise-since-2023-kaspersky",
+          "checked": "2026-11-30",
+          "note": "Kaspersky counted 64,778 phishing attempts against Malaysian companies from 2023 to mid-2025 (over 5,300 a month in 2024) and over RM7.5 million of BEC losses. Confirms BEC targets Malaysian businesses, but gives no per-business rate."
+        },
+        {
+          "type": "assumption",
+          "reason": "Convincing payment-diversion attempts reaching the two founders: 1 to 12 a year (most likely 4), counting fake supplier invoices, fake courier or platform payment requests and messages from taken-over supplier accounts."
+        }
+      ]
+    },
+    "vulnerability": {
+      "min": 0.01,
+      "ml": 0.03,
+      "max": 0.1,
+      "basis": [
+        {
+          "type": "assumption",
+          "reason": "Chance one attempt leads to a payment. No call-back rule for new bank details and shared, reused passwords make this higher than for a firm with a payment check. Phase 3: a call-back rule should cut it sharply."
+        }
+      ]
+    }
+  },
+  "primaryLoss": {
+    "min": 3000,
+    "ml": 12000,
+    "max": 60000,
+    "basis": [
+      {
+        "type": "source",
+        "publisher": "The Vibes (reporting Home Ministry written reply, PDRM data)",
+        "title": "Total of RM1.57 billion lost to online fraud in 2024, up 84% from previous year",
+        "year": 2025,
+        "url": "https://www.thevibes.com/articles/news/112602/total-of-rm1.57-billion-lost-to-online-fraud-in-2024-up-84-from-previous-year",
+        "checked": "2026-11-30",
+        "note": "RM1.57 billion lost across 35,368 online fraud cases in the year reported (about RM44,000 per case, all fraud types, individuals and businesses). The article mixes 2022, 2023 and 2024 comparisons, so treat the per-case average as rough."
+      },
+      {
+        "type": "source",
+        "publisher": "The Vibes (reporting Kaspersky)",
+        "title": "Malaysia suffers RM7.5 million losses from business email compromise since 2023",
+        "year": 2025,
+        "url": "https://www.thevibes.com/articles/lifestyles/110211/malaysia-suffers-rm7.5-million-losses-from-business-email-compromise-since-2023-kaspersky",
+        "checked": "2026-11-30",
+        "note": "Individual Malaysian BEC incidents in local media ranged from RM250,000 to RM6.2 million, in logistics and manufacturing firms much bigger than this shop."
+      },
+      {
+        "type": "assumption",
+        "reason": "A shop on about RM600,000 a year pays fabric and packaging suppliers RM3,000 to RM60,000 at a time, so one diverted payment is most likely around RM12,000. Assumes the money is not recovered."
+      }
+    ]
+  },
+  "secondary": {
+    "probability": {
+      "min": 0.05,
+      "ml": 0.15,
+      "max": 0.35,
+      "basis": [
+        {
+          "type": "source",
+          "publisher": "Jabatan Perlindungan Data Peribadi (JPDP)",
+          "title": "Personal Data Protection Guideline: Data Breach Notification, v1.0",
+          "year": 2025,
+          "url": "https://www.pdp.gov.my/wp-content/uploads/2025/08/GP_DBN_ENG.pdf",
+          "checked": "2026-11-30",
+          "note": "If the attacker got in through a shop mailbox or seller account holding customer data for more than 1,000 people, the breach must be notified to the Commissioner (para 5.3)."
+        },
+        {
+          "type": "assumption",
+          "reason": "Most diverted payments are a direct loss only. In 5% to 35% of cases the attacker also had access to an account holding the 15,000 customer records, or the real supplier stops credit terms."
+        }
+      ]
+    },
+    "loss": {
+      "min": 2000,
+      "ml": 10000,
+      "max": 80000,
+      "basis": [
+        {
+          "type": "source",
+          "publisher": "Jabatan Perlindungan Data Peribadi (JPDP)",
+          "title": "Akta Perlindungan Data Peribadi 2010 [Akta 709], Cetakan Semula (as at 15 September 2026, incorporating Act A1727)",
+          "year": 2026,
+          "url": "https://www.pdp.gov.my/wp-content/uploads/2026/10/Akta-709-cetakan-semula-2026-BM.pdf",
+          "checked": "2026-11-30",
+          "note": "Read from the official reprint: s5(2) breach of the data protection principles, fine up to RM1,000,000 and/or 3 years; s12B(3) failing to notify the Commissioner of a breach, fine up to RM250,000 and/or 2 years; s132(1) the Commissioner may compound an offence for up to 50% of the maximum fine."
+        },
+        {
+          "type": "assumption",
+          "reason": "Paying the real supplier late fees or losing credit terms, legal advice, notifying customers, and lost sales during a stock gap. The maximum allows for a regulator compound; a fine near the statutory maximum is judged very unlikely for a first-time micro business."
+        }
+      ]
+    }
+  }
+}

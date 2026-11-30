@@ -1,0 +1,85 @@
+# Berkira: cyber risk in ringgit
+
+> *Berkira* (Malay): to calculate, to count the cost.
+
+Berkira turns cyber risk into money. Instead of a red/amber/green heatmap, it answers the questions a business owner or board actually asks:
+
+- *How much could ransomware cost us this year?*
+- *How bad is a 1-in-20 bad year?*
+- *If we spend RM15,000 on backups, how much risk do we buy down?*
+
+It uses a FAIR-style model (Factor Analysis of Information Risk) with Monte Carlo simulation. It simulates thousands of possible years and reports the full spread of losses, not one guessed number.
+
+```
+$ npm run run:example
+Ransomware on the main office PC (illustrative)  (10,000 simulated years, seed 20261130)
+  Expected annual loss   RM 43,017   (analytic RM 43,831)
+  Chance of any loss     34.6% of years
+  Median year            RM 0
+  1-in-10 bad year (P90) RM 129,970
+  1-in-20 bad year (P95) RM 210,989
+  1-in-100 year (P99)    RM 471,707
+```
+*(The numbers above are illustrative test inputs, not benchmarks.)*
+
+## Why trust the numbers
+
+| Check | How |
+|---|---|
+| Distributions are correct | Unit tests compare PERT, lognormal, Beta, Poisson and normal draws against their textbook means and variances |
+| Simulation matches the maths | The simulated mean is tested against the expected annual loss worked out directly from the formula |
+| Independent second implementation | `tools/crosscheck.py` rebuilds the model in numpy with no shared code and checks that both agree on the mean, P90, P95 and P99 |
+| Reproducible | Every run is seeded, so the same inputs and seed always give the same report |
+
+## Quick start
+
+```bash
+npm test                    # 35 tests (engine + scenario sourcing), no dependencies
+npm run run:example         # simulate the illustrative example
+npm run run:all             # summary table of the five sourced scenarios
+python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+npm run crosscheck          # JS vs numpy agreement report (example)
+npm run crosscheck:all      # validate, summarise and cross-check every scenario
+```
+
+Requires Node 20+ (Python 3.10+ for the cross-check only).
+
+## Roadmap
+
+| Phase | Scope | Status |
+|---|---|---|
+| 1. Engine | FAIR model, distributions, Monte Carlo, stats, tests, numpy cross-check | ✅ Done |
+| 2. Scenarios | Five Malaysian SME scenarios (ransomware, BEC, PDPA breach, POS outage, lost laptop), every number sourced or labelled an assumption, enforced by tests | ✅ Done |
+| 3. Controls & ROI | Before/after risk for controls; return on security investment | ⏳ |
+| 4. Dashboard | Browser app: loss exceedance curve, risk register, executive report | ⏳ |
+| 5. Integrations | Inputs from PhishGuard (click rates), SME Compliance Toolkit (gaps), Home SOC Lab (incidents) | ⏳ |
+
+## Scenarios
+
+Five fictional businesses from the SME Compliance Toolkit case studies, one threat each (10,000 simulated years, seed 20261130):
+
+| Scenario | Company | Expected annual loss | 1-in-20 bad year (P95) |
+|---|---|---|---|
+| Ransomware on the office NAS | Accounting firm, 12 staff | RM 37,134 | RM 249,935 |
+| Patient data breach under the PDPA | GP clinic, 9 staff | RM 21,058 | RM 104,447 |
+| Lost or stolen laptop with student data | Tuition centre, 8 staff | RM 4,540 | RM 37,122 |
+| Fake supplier invoice (BEC) | Online shop, 4 staff | RM 4,222 | RM 29,916 |
+| POS and payments outage | Cafe, 6 staff | RM 3,047 | RM 8,306 |
+
+Each input has a `basis`: a cited source (publisher, title, year, URL, date checked) or an assumption with its reason. PDPA penalties are taken from JPDP's official reprint of Act 709. See [data/sources.md](data/sources.md) for every source and the weak spots.
+
+## Docs
+
+- [Methodology](docs/methodology.md): the model in plain language
+- [Sources](data/sources.md): every public source and what it was used for
+- [Architecture decisions](docs/adr/)
+
+## Scope and honesty
+
+- The companies are fictional. Benchmark figures will always carry a source, and assumptions are labelled as assumptions.
+- FAIR is an open standard maintained by The Open Group. This project describes the approach in its own words and is not affiliated with or certified by The Open Group or the FAIR Institute.
+- The output is decision support, not a guarantee, and not financial or legal advice.
+
+## Licence
+
+MIT

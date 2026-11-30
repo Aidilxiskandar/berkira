@@ -1,0 +1,95 @@
+{
+  "id": "pos-outage-cafe",
+  "name": "POS and payments outage at the counter (Kopi Senja)",
+  "threat": "The cloud POS tablet cannot take orders or card/QR payments: internet or router failure, a takeover of the router (default admin login), a tablet fault, or a POS vendor outage",
+  "currency": "MYR",
+  "fx": {
+    "rmPerUsd": 4.12,
+    "basis": {
+      "type": "source",
+      "publisher": "Bank Negara Malaysia",
+      "title": "Exchange rate API, USD (public endpoint)",
+      "year": 2026,
+      "url": "https://api.bnm.gov.my/public/exchange-rate/USD",
+      "checked": "2026-11-30",
+      "note": "On 2026-11-30 (11:30 session) USD buying 4.1060, selling 4.1310. Scenarios use RM4.12 per USD, rounded mid."
+    }
+  },
+  "company": {
+    "name": "Kopi Senja (fictional)",
+    "sector": "Cafe",
+    "location": "Ipoh",
+    "staff": 6,
+    "annualRevenue": 480000,
+    "recordsHeld": 800,
+    "basis": {
+      "type": "assumption",
+      "reason": "Fictional company from the SME Compliance Toolkit case studies (01-kopi-senja.md). Headcount and records come from that profile; revenue is not in the profile, so it is an assumption sized for a business of this type and headcount in Malaysia."
+    },
+    "relevantGaps": [
+      "Guest Wi-Fi, POS and CCTV on one flat network",
+      "Router admin login is the default on the sticker",
+      "Former staff still have POS logins",
+      "No backup internet or offline fallback"
+    ]
+  },
+  "frequency": {
+    "tef": {
+      "min": 2,
+      "ml": 5,
+      "max": 12,
+      "basis": [
+        {
+          "type": "assumption",
+          "reason": "Disruptive events a year that could stop the POS: internet drops, power cuts, tablet faults, vendor outages and tampering with the router or network. No Malaysian source counts these for small shops; 2 to 12 is a judgement for one outlet on a single consumer line."
+        }
+      ]
+    },
+    "vulnerability": {
+      "min": 0.2,
+      "ml": 0.4,
+      "max": 0.7,
+      "basis": [
+        {
+          "type": "assumption",
+          "reason": "Chance a disruptive event actually costs sales. No mobile-data fallback, no offline mode set up, and staff do not have a manual order and payment routine, so about 40% of events turn into a lost-sales outage. Phase 3: a 4G backup and a paper fallback lower this."
+        }
+      ]
+    }
+  },
+  "primaryLoss": {
+    "min": 100,
+    "ml": 600,
+    "max": 4000,
+    "basis": [
+      {
+        "type": "assumption",
+        "reason": "Revenue assumed at RM40,000 a month (about RM1,600 a trading day, 12 hours). Outages last 1 to 8 hours and cost roughly half of sales in that window (cash still works, card/QR and delivery-app orders do not), plus staff time and wasted food. A full lost day with spoilage is the maximum."
+      }
+    ]
+  },
+  "secondary": {
+    "probability": {
+      "min": 0.05,
+      "ml": 0.1,
+      "max": 0.25,
+      "basis": [
+        {
+          "type": "assumption",
+          "reason": "Most outages are forgotten. In 5% to 25% the cafe also loses regulars or a delivery-app rating drop, or the cause was a router takeover that exposed the CCTV and the 800-number loyalty list."
+        }
+      ]
+    },
+    "loss": {
+      "min": 200,
+      "ml": 1000,
+      "max": 5000,
+      "basis": [
+        {
+          "type": "assumption",
+          "reason": "A few lost regulars (one regular is worth roughly RM1,000 a year), a rating dip on the delivery apps, and paying someone to reset the network. 800 loyalty numbers is under the 1,000-person scale test, so a regulator notice is not assumed."
+        }
+      ]
+    }
+  }
+}

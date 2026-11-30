@@ -1,0 +1,167 @@
+{
+  "id": "ransomware-accounting-firm",
+  "name": "Ransomware on the office NAS (Tan & Rahim Associates)",
+  "threat": "Ransomware, with data theft, entering through the internet-exposed NAS or a phished mailbox without MFA",
+  "currency": "MYR",
+  "fx": {
+    "rmPerUsd": 4.12,
+    "basis": {
+      "type": "source",
+      "publisher": "Bank Negara Malaysia",
+      "title": "Exchange rate API, USD (public endpoint)",
+      "year": 2026,
+      "url": "https://api.bnm.gov.my/public/exchange-rate/USD",
+      "checked": "2026-11-30",
+      "note": "On 2026-11-30 (11:30 session) USD buying 4.1060, selling 4.1310. Scenarios use RM4.12 per USD, rounded mid."
+    }
+  },
+  "company": {
+    "name": "Tan & Rahim Associates (fictional)",
+    "sector": "Accounting, tax and company secretarial",
+    "location": "Johor Bahru",
+    "staff": 12,
+    "annualRevenue": 1800000,
+    "recordsHeld": 11000,
+    "basis": {
+      "type": "assumption",
+      "reason": "Fictional company from the SME Compliance Toolkit case studies (04-tan-rahim-associates.md). Headcount and records come from that profile; revenue is not in the profile, so it is an assumption sized for a business of this type and headcount in Malaysia."
+    },
+    "relevantGaps": [
+      "NAS reachable from the internet, firmware 2 years old",
+      "No MFA on cloud email",
+      "No offsite or offline backup",
+      "passwords.xlsx readable by all staff"
+    ]
+  },
+  "frequency": {
+    "tef": {
+      "min": 1,
+      "ml": 3,
+      "max": 8,
+      "basis": [
+        {
+          "type": "source",
+          "publisher": "Sophos",
+          "title": "The State of Ransomware 2025 (press release)",
+          "year": 2025,
+          "url": "https://www.sophos.com/en-us/press/press-releases/2025/06/nearly-half-companies-opt-pay-ransom-sophos-report-finds",
+          "checked": "2026-11-30",
+          "note": "Exploited vulnerabilities were the number one technical root cause of ransomware; 40% of victims said attackers used a gap they did not know about. Supports counting attempts on the exposed NAS as real attempts."
+        },
+        {
+          "type": "source",
+          "publisher": "The Star (reporting CyberSecurity Malaysia / MyCERT)",
+          "title": "Cyber fraud cases continue to surge in 2Q",
+          "year": 2025,
+          "url": "https://www.thestar.com.my/news/nation/2025/08/15/cyber-fraud-cases-continue-to-surge-in-2q",
+          "checked": "2026-11-30",
+          "note": "Q2 2025: 2,058 incidents reported to MyCERT; intrusion 6% and data breach 5%. Shows intrusion is a routine reported category in Malaysia, not a per-firm rate."
+        },
+        {
+          "type": "assumption",
+          "reason": "No public source gives ransomware attempts per year for a Malaysian firm of 12 people. 1 to 8 serious attempts a year (mass NAS exploitation campaigns plus targeted phishing) is a judgement for a firm with an open port and no MFA."
+        }
+      ]
+    },
+    "vulnerability": {
+      "min": 0.01,
+      "ml": 0.04,
+      "max": 0.12,
+      "basis": [
+        {
+          "type": "source",
+          "publisher": "Verizon",
+          "title": "2025 Data Breach Investigations Report (news release)",
+          "year": 2025,
+          "url": "https://www.verizon.com/about/news/2025-data-breach-investigations-report",
+          "checked": "2026-11-30",
+          "note": "Ransomware was present in 88% of breaches at SMB-sized organisations versus 39% at larger ones, so small firms that are breached are usually hit by ransomware."
+        },
+        {
+          "type": "assumption",
+          "reason": "Chance a single attempt ends in encryption or theft. Set high-ish (most likely 4%) because of the planted gaps: old NAS firmware, legacy sign-in allowed, no MFA. Phase 3 controls will lower this."
+        }
+      ]
+    }
+  },
+  "primaryLoss": {
+    "min": 20000,
+    "ml": 80000,
+    "max": 450000,
+    "basis": [
+      {
+        "type": "source",
+        "publisher": "Sophos",
+        "title": "The State of Ransomware 2025 (press release)",
+        "year": 2025,
+        "url": "https://www.sophos.com/en-us/press/press-releases/2025/06/nearly-half-companies-opt-pay-ransom-sophos-report-finds",
+        "checked": "2026-11-30",
+        "note": "Average recovery cost USD 1.53 million (about RM6.3 million) in 2025; median ransom payment USD 1 million; organisations with revenue of USD 250 million or less saw median demands under USD 350,000. Survey covers 100 to 5,000 employees, so far larger than this firm."
+      },
+      {
+        "type": "source",
+        "publisher": "Verizon",
+        "title": "2025 Data Breach Investigations Report (news release)",
+        "year": 2025,
+        "url": "https://www.verizon.com/about/news/2025-data-breach-investigations-report",
+        "checked": "2026-11-30",
+        "note": "Median ransom paid USD 115,000 (about RM474,000). Used only to anchor the top of the range, in case the firm pays."
+      },
+      {
+        "type": "assumption",
+        "reason": "Scaled down to a 12-person firm on RM1.8M revenue (about RM7,200 a working day): 5 to 20 working days of lost or deferred billing, IT recovery vendor RM10,000 to RM60,000, overtime, rebuilding client folders without an offline backup. The maximum allows for a ransom payment near the DBIR median."
+      }
+    ]
+  },
+  "secondary": {
+    "probability": {
+      "min": 0.3,
+      "ml": 0.5,
+      "max": 0.8,
+      "basis": [
+        {
+          "type": "source",
+          "publisher": "Sophos",
+          "title": "The State of Ransomware 2025 (press release)",
+          "year": 2025,
+          "url": "https://www.sophos.com/en-us/press/press-releases/2025/06/nearly-half-companies-opt-pay-ransom-sophos-report-finds",
+          "checked": "2026-11-30",
+          "note": "Only half of companies had their data encrypted, which reflects attacks that steal data instead of, or as well as, encrypting it."
+        },
+        {
+          "type": "source",
+          "publisher": "Jabatan Perlindungan Data Peribadi (JPDP)",
+          "title": "Personal Data Protection Guideline: Data Breach Notification, v1.0",
+          "year": 2025,
+          "url": "https://www.pdp.gov.my/wp-content/uploads/2025/08/GP_DBN_ENG.pdf",
+          "checked": "2026-11-30",
+          "note": "A breach affecting more than 1,000 data subjects is of \"significant scale\" and must be notified to the Commissioner (para 5.3)."
+        },
+        {
+          "type": "assumption",
+          "reason": "The NAS holds payroll data for about 11,000 people, so any theft crosses the 1,000-person threshold. 30% to 80% of events are assumed to involve stolen data and therefore notification, client fallout and possible regulator action."
+        }
+      ]
+    },
+    "loss": {
+      "dist": "lognormal",
+      "p05": 15000,
+      "p95": 600000,
+      "basis": [
+        {
+          "type": "source",
+          "publisher": "Jabatan Perlindungan Data Peribadi (JPDP)",
+          "title": "Akta Perlindungan Data Peribadi 2010 [Akta 709], Cetakan Semula (as at 15 September 2026, incorporating Act A1727)",
+          "year": 2026,
+          "url": "https://www.pdp.gov.my/wp-content/uploads/2026/10/Akta-709-cetakan-semula-2026-BM.pdf",
+          "checked": "2026-11-30",
+          "note": "Read from the official reprint: s5(2) breach of the data protection principles, fine up to RM1,000,000 and/or 3 years; s12B(3) failing to notify the Commissioner of a breach, fine up to RM250,000 and/or 2 years; s132(1) the Commissioner may compound an offence for up to 50% of the maximum fine."
+        },
+        {
+          "type": "assumption",
+          "reason": "Legal advice and notification RM15,000 to RM50,000 in most cases; losing 2 to 10 of 40 payroll clients for a year; in the tail, a compound or fine under s5(2). P95 RM600,000 sits above the RM500,000 compound ceiling (50% of RM1M) to allow client claims on top."
+        }
+      ]
+    }
+  }
+}

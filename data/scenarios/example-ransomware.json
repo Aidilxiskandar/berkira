@@ -1,0 +1,15 @@
+{
+  "id": "example-ransomware",
+  "name": "Ransomware on the main office PC (illustrative)",
+  "note": "ILLUSTRATIVE NUMBERS ONLY, used to test the engine. Not benchmarks. Phase 2 replaces these with cited, sourced scenarios.",
+  "currency": "MYR",
+  "frequency": {
+    "tef": { "min": 1, "ml": 4, "max": 12 },
+    "vulnerability": { "min": 0.02, "ml": 0.08, "max": 0.25 }
+  },
+  "primaryLoss": { "min": 8000, "ml": 35000, "max": 180000 },
+  "secondary": {
+    "probability": { "min": 0.1, "ml": 0.3, "max": 0.6 },
+    "loss": { "dist": "lognormal", "p05": 10000, "p95": 400000 }
+  }
+}

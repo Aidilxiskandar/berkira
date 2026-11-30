@@ -1,0 +1,140 @@
+{
+  "id": "pdpa-breach-gp-clinic",
+  "name": "Patient data breach reported under the PDPA (Klinik Damai Sentosa)",
+  "threat": "Theft of patient records through the shared webmail (no 2-step verification) or the always-on vendor remote-access tool",
+  "currency": "MYR",
+  "fx": {
+    "rmPerUsd": 4.12,
+    "basis": {
+      "type": "source",
+      "publisher": "Bank Negara Malaysia",
+      "title": "Exchange rate API, USD (public endpoint)",
+      "year": 2026,
+      "url": "https://api.bnm.gov.my/public/exchange-rate/USD",
+      "checked": "2026-11-30",
+      "note": "On 2026-11-30 (11:30 session) USD buying 4.1060, selling 4.1310. Scenarios use RM4.12 per USD, rounded mid."
+    }
+  },
+  "company": {
+    "name": "Klinik Damai Sentosa (fictional)",
+    "sector": "GP clinic",
+    "location": "Kajang",
+    "staff": 9,
+    "annualRevenue": 1200000,
+    "recordsHeld": 14000,
+    "basis": {
+      "type": "assumption",
+      "reason": "Fictional company from the SME Compliance Toolkit case studies (02-klinik-damai-sentosa.md). Headcount and records come from that profile; revenue is not in the profile, so it is an assumption sized for a business of this type and headcount in Malaysia."
+    },
+    "relevantGaps": [
+      "Shared webmail with lab results, no 2-step verification, password on a card",
+      "Vendor remote access always on, password never changed",
+      "Out-of-support Windows on the server PC",
+      "Nobody knows the breach notification duty"
+    ]
+  },
+  "frequency": {
+    "tef": {
+      "min": 2,
+      "ml": 6,
+      "max": 15,
+      "basis": [
+        {
+          "type": "source",
+          "publisher": "The Star (reporting CyberSecurity Malaysia / MyCERT)",
+          "title": "Cyber fraud cases continue to surge in 2Q",
+          "year": 2025,
+          "url": "https://www.thestar.com.my/news/nation/2025/08/15/cyber-fraud-cases-continue-to-surge-in-2q",
+          "checked": "2026-11-30",
+          "note": "Q2 2025: fraud 80%, intrusion 6% and data breach 5% of 2,058 incidents reported to MyCERT. Confirms data breach is a routine reported category."
+        },
+        {
+          "type": "assumption",
+          "reason": "Credential phishing against the shared webmail plus scanning and password guessing against the remote-access tool: 2 to 15 meaningful attempts a year. A judgement, not a measured rate."
+        }
+      ]
+    },
+    "vulnerability": {
+      "min": 0.005,
+      "ml": 0.02,
+      "max": 0.06,
+      "basis": [
+        {
+          "type": "assumption",
+          "reason": "Chance one attempt leads to records being taken. The webmail password on a visible card and an unchanged remote-access password make 2% most likely."
+        }
+      ]
+    }
+  },
+  "primaryLoss": {
+    "min": 8000,
+    "ml": 30000,
+    "max": 120000,
+    "basis": [
+      {
+        "type": "source",
+        "publisher": "IBM",
+        "title": "Cost of a Data Breach Report 2025 (X-Force summary)",
+        "year": 2025,
+        "url": "https://www.ibm.com/think/x-force/2025-cost-of-a-data-breach-navigating-ai",
+        "checked": "2026-11-30",
+        "note": "Global average breach cost USD 4.44 million in 2025 (about RM18.3 million), down 9%, mainly from faster detection and containment. Large organisations; used only to show which cost lines exist, not the size."
+      },
+      {
+        "type": "source",
+        "publisher": "Jabatan Perlindungan Data Peribadi (JPDP)",
+        "title": "Personal Data Protection Guideline: Data Breach Notification, v1.0",
+        "year": 2025,
+        "url": "https://www.pdp.gov.my/wp-content/uploads/2025/08/GP_DBN_ENG.pdf",
+        "checked": "2026-11-30",
+        "note": "Commissioner must be told within 72 hours, and affected people without unnecessary delay where significant harm is likely. Drives the notification and response effort counted here."
+      },
+      {
+        "type": "assumption",
+        "reason": "For a 9-person clinic: outside incident response and forensic help RM5,000 to RM60,000; locking down accounts and the vendor tool; staff time; SMS or letters to up to 14,000 patients; clinic hours lost. Most likely RM30,000."
+      }
+    ]
+  },
+  "secondary": {
+    "probability": {
+      "min": 0.2,
+      "ml": 0.4,
+      "max": 0.7,
+      "basis": [
+        {
+          "type": "source",
+          "publisher": "Jabatan Perlindungan Data Peribadi (JPDP)",
+          "title": "Personal Data Protection Guideline: Data Breach Notification, v1.0",
+          "year": 2025,
+          "url": "https://www.pdp.gov.my/wp-content/uploads/2025/08/GP_DBN_ENG.pdf",
+          "checked": "2026-11-30",
+          "note": "More than 1,000 affected people is \"significant scale\" (para 5.3); medical data is sensitive personal data, so significant harm is likely and patients must be told too."
+        },
+        {
+          "type": "assumption",
+          "reason": "With 14,000 records most thefts must be notified. 20% to 70% are assumed to lead to costs from outside: an investigation, patient complaints or claims, and patients moving to other clinics."
+        }
+      ]
+    },
+    "loss": {
+      "dist": "lognormal",
+      "p05": 20000,
+      "p95": 800000,
+      "basis": [
+        {
+          "type": "source",
+          "publisher": "Jabatan Perlindungan Data Peribadi (JPDP)",
+          "title": "Akta Perlindungan Data Peribadi 2010 [Akta 709], Cetakan Semula (as at 15 September 2026, incorporating Act A1727)",
+          "year": 2026,
+          "url": "https://www.pdp.gov.my/wp-content/uploads/2026/10/Akta-709-cetakan-semula-2026-BM.pdf",
+          "checked": "2026-11-30",
+          "note": "Read from the official reprint: s5(2) breach of the data protection principles, fine up to RM1,000,000 and/or 3 years; s12B(3) failing to notify the Commissioner of a breach, fine up to RM250,000 and/or 2 years; s132(1) the Commissioner may compound an offence for up to 50% of the maximum fine."
+        },
+        {
+          "type": "assumption",
+          "reason": "Losing 5% to 15% of a RM1.2M revenue for a year (RM60,000 to RM180,000) plus legal costs in a typical case; the long tail covers a compound (up to RM500,000 under s5(2) and s132) or a fine up to RM1,000,000 plus claims. Lognormal because this tail cannot be bounded honestly."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "lost-laptop-tuition-centre",
+  "name": "Lost or stolen laptop with student data (Pusat Tuisyen Cemerlang)",
+  "threat": "A tutor or admin laptop, unencrypted and signed in to the registration spreadsheet and email, is lost or stolen",
+  "currency": "MYR",
+  "fx": {
+    "rmPerUsd": 4.12,
+    "basis": {
+      "type": "source",
+      "publisher": "Bank Negara Malaysia",
+      "title": "Exchange rate API, USD (public endpoint)",
+      "year": 2026,
+      "url": "https://api.bnm.gov.my/public/exchange-rate/USD",
+      "checked": "2026-11-30",
+      "note": "On 2026-11-30 (11:30 session) USD buying 4.1060, selling 4.1310. Scenarios use RM4.12 per USD, rounded mid."
+    }
+  },
+  "company": {
+    "name": "Pusat Tuisyen Cemerlang (fictional)",
+    "sector": "Tuition centre",
+    "location": "Seremban",
+    "staff": 8,
+    "annualRevenue": 450000,
+    "recordsHeld": 850,
+    "basis": {
+      "type": "assumption",
+      "reason": "Fictional company from the SME Compliance Toolkit case studies (05-pusat-tuisyen-cemerlang.md). Headcount and records come from that profile; revenue is not in the profile, so it is an assumption sized for a business of this type and headcount in Malaysia."
+    },
+    "relevantGaps": [
+      "Registration sheet shared with all tutors as editors",
+      "Tutors use their own unmanaged laptops",
+      "Owner email has no 2-step verification",
+      "Former students kept for 8 years"
+    ]
+  },
+  "frequency": {
+    "tef": {
+      "min": 0.1,
+      "ml": 0.4,
+      "max": 1,
+      "basis": [
+        {
+          "type": "assumption",
+          "reason": "About 7 laptops in use (office plus tutors, mostly students who carry them daily). Assumes each has a 2% to 12% yearly chance of being lost or stolen, giving 0.1 to 1 losses a year for the centre. No Malaysian per-device statistic was found."
+        }
+      ]
+    },
+    "vulnerability": {
+      "min": 0.3,
+      "ml": 0.6,
+      "max": 0.9,
+      "basis": [
+        {
+          "type": "assumption",
+          "reason": "Chance a lost laptop exposes centre data: no disk encryption, browsers stay signed in, and the spreadsheet is synced or reachable. Set high because of the planted gaps; disk encryption and removing ex-tutors would lower it."
+        }
+      ]
+    }
+  },
+  "primaryLoss": {
+    "min": 500,
+    "ml": 2500,
+    "max": 8000,
+    "basis": [
+      {
+        "type": "assumption",
+        "reason": "Replacing a centre-owned laptop when it is not a tutor's own (RM0 to RM3,000), owner and admin time to reset passwords and remove access, messaging parents, and a short IT helper visit."
+      }
+    ]
+  },
+  "secondary": {
+    "probability": {
+      "min": 0.2,
+      "ml": 0.4,
+      "max": 0.7,
+      "basis": [
+        {
+          "type": "source",
+          "publisher": "Jabatan Perlindungan Data Peribadi (JPDP)",
+          "title": "Personal Data Protection Guideline: Data Breach Notification, v1.0",
+          "year": 2025,
+          "url": "https://www.pdp.gov.my/wp-content/uploads/2025/08/GP_DBN_ENG.pdf",
+          "checked": "2026-11-30",
+          "note": "Notify the Commissioner if significant harm is likely or more than 1,000 people are affected (para 5.3). 850 students plus their parents can exceed 1,000, and children's IC/MyKid numbers and medical notes make significant harm likely."
+        },
+        {
+          "type": "assumption",
+          "reason": "In 20% to 70% of exposures the centre has to notify formally and parents react: some withdraw children, and complaints follow."
+        }
+      ]
+    },
+    "loss": {
+      "min": 3000,
+      "ml": 20000,
+      "max": 120000,
+      "basis": [
+        {
+          "type": "source",
+          "publisher": "Jabatan Perlindungan Data Peribadi (JPDP)",
+          "title": "Akta Perlindungan Data Peribadi 2010 [Akta 709], Cetakan Semula (as at 15 September 2026, incorporating Act A1727)",
+          "year": 2026,
+          "url": "https://www.pdp.gov.my/wp-content/uploads/2026/10/Akta-709-cetakan-semula-2026-BM.pdf",
+          "checked": "2026-11-30",
+          "note": "Read from the official reprint: s5(2) breach of the data protection principles, fine up to RM1,000,000 and/or 3 years; s12B(3) failing to notify the Commissioner of a breach, fine up to RM250,000 and/or 2 years; s132(1) the Commissioner may compound an offence for up to 50% of the maximum fine."
+        },
+        {
+          "type": "assumption",
+          "reason": "Fees assumed at about RM150 a month per student. Losing 5 to 30 students for a school year is RM9,000 to RM54,000; plus legal advice. The maximum allows for a compound, which for a small centre is assumed to be well below the statutory ceilings."
+        }
+      ]
+    }
+  }
+}
