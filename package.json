@@ -1,6 +1,6 @@
 {
   "name": "berkira",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Cyber risk in ringgit: FAIR-style Monte Carlo risk quantification for Malaysian SMEs",
   "type": "module",
   "private": true,
@@ -11,6 +11,8 @@
     "crosscheck": ".venv/bin/python -I tools/crosscheck.py data/scenarios/example-ransomware.json",
     "run:all": "node tools/run-all.mjs",
     "crosscheck:all": "node tools/run-all.mjs --crosscheck && node tools/roi.mjs --crosscheck",
-    "roi": "node tools/roi.mjs --rank"
+    "roi": "node tools/roi.mjs --rank",
+    "build": "node tools/build-site.mjs",
+    "dev": "node tools/build-site.mjs && node tools/serve.mjs"
   }
 }

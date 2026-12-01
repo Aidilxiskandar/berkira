@@ -34,7 +34,8 @@ Ransomware on the main office PC (illustrative)  (10,000 simulated years, seed 2
 ## Quick start
 
 ```bash
-npm test                    # 48 tests (engine, sourcing, controls and ROI), no dependencies
+npm test                    # 54 tests (engine, sourcing, controls, ROI, dashboard), no dependencies
+npm run dev                 # build the dashboard into dist/ and open http://localhost:8787
 npm run run:example         # simulate the illustrative example
 npm run run:all             # summary table of the five sourced scenarios
 npm run roi                 # before/after and ROSI for each company's recommended controls
@@ -52,7 +53,7 @@ Requires Node 20+ (Python 3.10+ for the cross-check only).
 | 1. Engine | FAIR model, distributions, Monte Carlo, stats, tests, numpy cross-check | ✅ Done |
 | 2. Scenarios | Five Malaysian SME scenarios (ransomware, BEC, PDPA breach, POS outage, lost laptop), every number sourced or labelled an assumption, enforced by tests | ✅ Done |
 | 3. Controls & ROI | 11 controls with sourced costs and effects, paired before/after simulation, ROSI and payback per company, numpy cross-check of treated runs | ✅ Done |
-| 4. Dashboard | Browser app: loss exceedance curve, risk register, executive report | ⏳ |
+| 4. Dashboard | Browser app: risk register, loss exceedance curve before/after, live control picker with ROSI, printable executive report. No server, strict CSP | ✅ Done (not deployed yet) |
 | 5. Integrations | Inputs from PhishGuard (click rates), SME Compliance Toolkit (gaps), Home SOC Lab (incidents) | ⏳ |
 
 ## Scenarios
@@ -68,6 +69,17 @@ Five fictional businesses from the SME Compliance Toolkit case studies, one thre
 | POS and payments outage | Cafe, 6 staff | RM 3,047 | RM 8,306 |
 
 Each input has a `basis`: a cited source (publisher, title, year, URL, date checked) or an assumption with its reason. PDPA penalties are taken from JPDP's official reprint of Act 709. See [data/sources.md](data/sources.md) for every source and the weak spots.
+
+## Dashboard
+
+`npm run dev` builds a static site into `dist/` and serves it locally. The pages:
+
+- **Risk register:** all five companies, their expected loss and 1-in-20 year, the recommended controls and the return on them
+- **Scenario & curve:** a loss exceedance curve before and after controls, plus every input with its source or assumption
+- **Controls & ROI:** tick controls on and off and the numbers update in the browser, with each control's return on its own
+- **Executive report:** a one-page summary in plain sentences, ready to print or save as PDF
+
+It runs the same tested engine in the browser (20,000 paired years per view). There is no server or tracking, and nothing leaves the page. The content security policy allows only the site's own scripts and styles, and the DOM is built from text nodes only (no `innerHTML`).
 
 ## What the controls are worth
 
