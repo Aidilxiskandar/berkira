@@ -230,51 +230,84 @@ function viewAbout() {
 }
 
 // ---------- homepage ----------
-// Plain-language landing page: hero → what it is → how to use it → goal → CTA.
-// No benchmark numbers here on purpose (ADR 0002): figures live in the dashboard next to their sources.
+// Same layout and components as the SME Compliance Toolkit homepage (index.html + home.css):
+// top bar → hero → what it is → how to use it → the goal → CTA band → footer.
+// No benchmark or RM numbers here on purpose (ADR 0002): figures live in the dashboard next to their sources.
+// In-page jumps use scrollIntoView, not '#id' links, because the hash belongs to the router.
+function jumpTo(id) {
+  return (e) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    el.focus({ preventScroll: true });
+  };
+}
+
 function viewHome() {
-  const step = (n, title, text, href, linkText) => h('li', { class: 'step card' },
+  const card = (title, text) => h('article', { class: 'card' }, h('h3', {}, title), h('p', {}, text));
+  const step = (n, title, text, href, linkText) => h('li', { class: 'card step' },
     h('span', { class: 'step-num', 'aria-hidden': 'true' }, String(n)),
-    h('h3', {}, title), h('p', {}, text),
-    href ? h('a', { href }, linkText) : null);
+    h('div', {}, h('h3', {}, title), h('p', {}, ...text), h('a', { class: 'step-link', href }, `${linkText} →`)));
   return [h('div', { class: 'home' },
-    h('section', { class: 'home-hero', 'aria-labelledby': 'home-title' },
-      h('img', { class: 'home-logo', src: 'logo.svg', alt: '' }),
-      h('p', { class: 'eyebrow' }, 'Berkira · cyber risk in ringgit'),
-      h('h1', { id: 'home-title' }, 'What could a cyber attack really cost your business?'),
-      h('p', { class: 'lead' }, 'Berkira turns “cyber risk” into ringgit amounts a Malaysian small business can plan around: how much you could lose in a typical year, how bad a bad year gets, and which fixes are worth paying for.'),
-      h('p', { class: 'home-actions' },
-        h('a', { class: 'button primary big', href: '#/overview' }, 'Explore the dashboard'),
-        h('a', { class: 'button big', href: '#/about' }, 'How it works'))),
+    h('a', { class: 'skip', href: '#/', onclick: jumpTo('home-main') }, 'Skip to content'),
+    h('header', { class: 'top' },
+      h('a', { class: 'brand', href: '#/' },
+        h('img', { class: 'brand-mark', src: 'logo.svg', alt: '', width: 40, height: 40 }),
+        h('span', {}, 'Berkira', h('small', {}, 'Cyber risk in ringgit'))),
+      h('a', { class: 'pill-link', href: '#/overview' }, 'Open the dashboard')),
 
-    h('section', { class: 'card home-section', 'aria-labelledby': 'what-title' },
-      h('h2', { id: 'what-title' }, 'What it is'),
-      h('p', {}, 'Most cyber advice says a risk is “high” or “medium”. That doesn\'t tell an owner or manager how much to spend. Berkira answers in money instead.'),
-      h('ul', { class: 'home-list' },
-        h('li', {}, h('strong', {}, 'Ranges, not guesses. '), 'For each threat, such as ransomware or a fake invoice, it uses a range for how often an attack might succeed and what each one could cost: downtime, recovery, fines, lost customers.'),
-        h('li', {}, h('strong', {}, 'Thousands of possible years. '), 'It plays those ranges out over thousands of simulated years (a Monte Carlo simulation) to show the spread of outcomes, from quiet years to the rare very bad one.'),
-        h('li', {}, h('strong', {}, 'A recognised way of thinking. '), 'The structure follows FAIR, an open approach to measuring information risk in money, explained in our own words. Berkira is not affiliated with The Open Group or the FAIR Institute.'),
-        h('li', {}, h('strong', {}, 'Built for small businesses. '), 'Made for Malaysian SMEs, with amounts in RM and Malaysian rules such as the PDPA in mind.'))),
+    h('div', { class: 'home-main', id: 'home-main', tabindex: '-1' },
+      h('section', { class: 'hero', 'aria-labelledby': 'hero-title' },
+        h('div', { class: 'hero-text' },
+          h('p', { class: 'eyebrow' }, 'For Malaysian small businesses'),
+          h('h1', { id: 'hero-title' }, 'What could a cyber attack really cost your business?'),
+          h('p', { class: 'lead' }, 'Berkira turns “cyber risk” into ringgit amounts you can plan around: how much you could lose in a typical year, how bad a bad year gets, and which fixes are worth paying for. You don\'t need to be technical.'),
+          h('div', { class: 'hero-actions' },
+            h('a', { class: 'btn primary', href: '#/overview' }, 'Explore the dashboard'),
+            h('a', { class: 'btn', href: '#/', onclick: jumpTo('how') }, 'How it works')),
+          h('p', { class: 'privacy' }, 'Runs in your browser. Nothing you do here is sent to a server.')),
+        h('div', { class: 'hero-art', 'aria-hidden': 'true' }, h('img', { src: 'logo.svg', alt: '', width: 220, height: 220 }))),
 
-    h('section', { class: 'home-section', 'aria-labelledby': 'how-title' },
-      h('h2', { id: 'how-title' }, 'How to use it'),
-      h('ol', { class: 'steps' },
-        step(1, 'Pick a business', 'Start at the risk register and choose one of five example businesses, each facing one main cyber threat.', '#/overview', 'Open the risk register'),
-        step(2, 'See the loss range', 'Read the expected loss a year and the 1-in-20 bad year, and the loss curve that shows the chance of losing more than any amount.', '#/scenario', 'See a loss curve'),
-        step(3, 'Compare controls', 'Tick fixes like MFA or offline backups on and off. The numbers update straight away, with each fix\'s cost and return.', '#/controls', 'Try the controls'),
-        step(4, 'Read the result', 'Get a one-page summary in plain sentences that you can print or save as a PDF for a budget discussion.', '#/report', 'Open a report'))),
+      h('section', { id: 'what', class: 'block', 'aria-labelledby': 'what-title', tabindex: '-1' },
+        h('h2', { id: 'what-title' }, 'What it is'),
+        h('p', { class: 'intro' }, 'Most cyber advice rates a risk “high” or “medium”, which doesn\'t tell an owner how much to spend. Berkira answers in money. For each threat it takes a range for how often an attack might succeed and what each one could cost, then plays those ranges out over thousands of simulated years (a Monte Carlo simulation). The structure follows FAIR, an open approach to measuring information risk, explained in our own words. Berkira is not affiliated with The Open Group or the FAIR Institute.'),
+        h('div', { class: 'cards three' },
+          card('Who it\'s for', 'Owners and managers of Malaysian small businesses who have to decide what to spend on security, and need to explain that decision to a partner, a boss or a bank.'),
+          card('What it covers', 'Five common threats to small businesses: ransomware, a fake invoice, a personal data breach under the PDPA, a POS outage and a lost laptop, plus the controls that work against each one.'),
+          card('What you get', 'The expected loss a year, the 1-in-20 bad year, a loss curve before and after controls, the return on each control, and a one-page report to print.'))),
 
-    h('section', { class: 'card home-section home-goal', 'aria-labelledby': 'goal-title' },
-      h('h2', { id: 'goal-title' }, 'The goal'),
-      h('p', {}, 'To put cyber risk in the same terms as every other business decision: ringgit. With an amount in hand, a small business can decide which risk to fix first, see whether a fix costs less than the loss it avoids, and justify the budget to a partner, a boss or a bank.'),
-      h('div', { class: 'honest' },
-        h('h3', {}, 'An honest note'),
-        h('p', {}, 'Berkira is a portfolio and learning project, not a commercial product or professional advice. The five businesses are fictional. Every input is either cited to a public source or labelled an assumption with its reason, and you can check each one in the dashboard. Where no Malaysian data exists, the range is an assumption.'))),
+      h('section', { id: 'how', class: 'block', 'aria-labelledby': 'how-title', tabindex: '-1' },
+        h('h2', { id: 'how-title' }, 'How to use it'),
+        h('p', { class: 'intro' }, 'No set-up and no sign-up. Five fictional example businesses are already loaded, so you can start straight away.'),
+        h('ol', { class: 'steps' },
+          step(1, 'Pick a business', ['Open the ', h('strong', {}, 'risk register'), ' to see all five example businesses side by side, then choose one to look at closely.'], '#/overview', 'Open the risk register'),
+          step(2, 'See the loss range', ['Read the expected loss a year and the 1-in-20 bad year. The loss curve shows the chance that a year\'s loss is bigger than any amount.'], '#/scenario', 'See a loss curve'),
+          step(3, 'Compare controls', ['Tick fixes such as MFA or offline backups on and off. The numbers update straight away, with each fix\'s cost and return.'], '#/controls', 'Try the controls'),
+          step(4, 'Read the result', ['Get a one-page summary in plain sentences, with every source listed. Print it or save it as a PDF for a budget discussion.'], '#/report', 'Open a report'))),
 
-    h('section', { class: 'home-cta', 'aria-labelledby': 'cta-title' },
-      h('h2', { id: 'cta-title' }, 'See it in ringgit'),
-      h('p', {}, 'Everything runs in your browser. No sign-up, no tracking, and nothing you do leaves the page.'),
-      h('a', { class: 'button primary big', href: '#/overview' }, 'Explore the dashboard')))];
+      h('section', { id: 'goal', class: 'block', 'aria-labelledby': 'goal-title' },
+        h('h2', { id: 'goal-title' }, 'The goal'),
+        h('div', { class: 'goal' },
+          h('div', { class: 'card' },
+            h('h3', {}, 'By the end, you will know'),
+            h('ul', { class: 'ticks' },
+              h('li', {}, 'what a cyber incident could cost a business like yours, in ringgit, in a normal year and in a bad one'),
+              h('li', {}, 'which risk to deal with first'),
+              h('li', {}, 'whether a fix costs less than the loss it avoids, and how long it takes to pay for itself'),
+              h('li', {}, 'how to put the case for a security budget in plain numbers'))),
+          h('aside', { class: 'card notice', 'aria-labelledby': 'note-title' },
+            h('h3', { id: 'note-title' }, 'An honest note'),
+            h('p', {}, 'This is a free portfolio and learning project. It is ', h('strong', {}, 'not financial or legal advice'), ', and the results are estimates, not guarantees.'),
+            h('p', {}, 'The five example businesses are fictional. Every input is either cited to a public source or labelled an assumption with its reason, and you can check each one in the dashboard. Where no Malaysian data exists, the range is an assumption.')))),
+
+      h('section', { class: 'cta card', 'aria-labelledby': 'cta-title' },
+        h('h2', { id: 'cta-title' }, 'Ready to see your risk in ringgit?'),
+        h('p', {}, 'Free, no sign-up, and nothing you do leaves your browser.'),
+        h('a', { class: 'btn primary big', href: '#/overview' }, 'Explore the dashboard'))),
+
+    h('footer', { class: 'foot' },
+      h('p', {}, 'Computed in your browser. Fictional companies. Not financial or legal advice. ', h('a', { href: '#/about' }, 'How it works'))))];
 }
 
 // ---------- router ----------
