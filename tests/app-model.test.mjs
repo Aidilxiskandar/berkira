@@ -55,3 +55,14 @@ test('headline keeps acronyms and states the return in plain words', () => {
   assert.equal(lowerFirst('POS and payments outage'), 'POS and payments outage');
   assert.equal(lowerFirst('Lost laptop'), 'lost laptop');
 });
+
+test('routes: bare URL is the homepage, deep links go straight to the dashboard', async () => {
+  const { parseHash } = await import('../app/js/model.js');
+  for (const h of ['', '#', '#/', '#/home', undefined]) assert.deepEqual(parseHash(h), { view: 'home', id: undefined });
+  assert.deepEqual(parseHash('#/overview'), { view: 'overview', id: undefined });
+  assert.deepEqual(parseHash('#/scenario/ransomware-accounting-firm'), { view: 'scenario', id: 'ransomware-accounting-firm' });
+  assert.deepEqual(parseHash('#/controls/bec-batik-shop'), { view: 'controls', id: 'bec-batik-shop' });
+  assert.deepEqual(parseHash('#/report/x'), { view: 'report', id: 'x' });
+  assert.deepEqual(parseHash('#/about'), { view: 'about', id: undefined });
+  assert.deepEqual(parseHash('#/nonsense'), { view: 'overview', id: undefined });
+});

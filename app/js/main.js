@@ -1,9 +1,9 @@
-// Berkira dashboard. Hash router, text-only DOM (no innerHTML), everything computed in the browser.
+// Berkira homepage + dashboard. Hash router, text-only DOM (no innerHTML), everything computed in the browser.
 import {
   compare, roiSummary, appliesTo, sorted, validateSourcedScenario, validateSourcedControl, validatePlan,
 } from '../engine/index.js';
 import {
-  rm, pct, times, years, shortName, lowerFirst, inputRows, registerRow, registerTotals, headline, targetLabel, describeEstimate,
+  rm, pct, times, years, shortName, lowerFirst, inputRows, registerRow, registerTotals, headline, targetLabel, describeEstimate, parseHash,
 } from './model.js';
 import { lossExceedanceChart } from './chart.js';
 
@@ -24,7 +24,7 @@ function h(tag, attrs = {}, ...children) {
   return node;
 }
 
-const state = { data: null, company: null, picks: {}, cache: new Map() };
+const state = { data: null, error: null, company: null, picks: {}, cache: new Map() };
 
 async function load() {
   const res = await fetch('data/bundle.json', { cache: 'no-cache' });
@@ -59,7 +59,7 @@ const controlNames = (ids) => ids.map((id) => lowerFirst(state.data.byControl[id
 function renderSide(route) {
   const side = $('#side');
   side.replaceChildren();
-  side.append(h('a', { class: 'brand', href: '#/' },
+  side.append(h('a', { class: 'brand', href: '#/', title: 'Berkira home' },
     h('img', { class: 'brand-mark', src: 'logo.svg', alt: '' }),
     h('span', {}, 'Berkira', h('small', {}, 'Cyber risk in ringgit'))));
 
@@ -229,29 +229,93 @@ function viewAbout() {
     h('p', { class: 'source' }, 'Nothing you do here leaves your browser.'))];
 }
 
+// ---------- homepage ----------
+// Plain-language landing page: hero → what it is → how to use it → goal → CTA.
+// No benchmark numbers here on purpose (ADR 0002): figures live in the dashboard next to their sources.
+function viewHome() {
+  const step = (n, title, text, href, linkText) => h('li', { class: 'step card' },
+    h('span', { class: 'step-num', 'aria-hidden': 'true' }, String(n)),
+    h('h3', {}, title), h('p', {}, text),
+    href ? h('a', { href }, linkText) : null);
+  return [h('div', { class: 'home' },
+    h('section', { class: 'home-hero', 'aria-labelledby': 'home-title' },
+      h('img', { class: 'home-logo', src: 'logo.svg', alt: '' }),
+      h('p', { class: 'eyebrow' }, 'Berkira · cyber risk in ringgit'),
+      h('h1', { id: 'home-title' }, 'What could a cyber attack really cost your business?'),
+      h('p', { class: 'lead' }, 'Berkira turns “cyber risk” into ringgit amounts a Malaysian small business can plan around: how much you could lose in a typical year, how bad a bad year gets, and which fixes are worth paying for.'),
+      h('p', { class: 'home-actions' },
+        h('a', { class: 'button primary big', href: '#/overview' }, 'Explore the dashboard'),
+        h('a', { class: 'button big', href: '#/about' }, 'How it works'))),
+
+    h('section', { class: 'card home-section', 'aria-labelledby': 'what-title' },
+      h('h2', { id: 'what-title' }, 'What it is'),
+      h('p', {}, 'Most cyber advice says a risk is “high” or “medium”. That doesn\'t tell an owner or manager how much to spend. Berkira answers in money instead.'),
+      h('ul', { class: 'home-list' },
+        h('li', {}, h('strong', {}, 'Ranges, not guesses. '), 'For each threat, such as ransomware or a fake invoice, it uses a range for how often an attack might succeed and what each one could cost: downtime, recovery, fines, lost customers.'),
+        h('li', {}, h('strong', {}, 'Thousands of possible years. '), 'It plays those ranges out over thousands of simulated years (a Monte Carlo simulation) to show the spread of outcomes, from quiet years to the rare very bad one.'),
+        h('li', {}, h('strong', {}, 'A recognised way of thinking. '), 'The structure follows FAIR, an open approach to measuring information risk in money, explained in our own words. Berkira is not affiliated with The Open Group or the FAIR Institute.'),
+        h('li', {}, h('strong', {}, 'Built for small businesses. '), 'Made for Malaysian SMEs, with amounts in RM and Malaysian rules such as the PDPA in mind.'))),
+
+    h('section', { class: 'home-section', 'aria-labelledby': 'how-title' },
+      h('h2', { id: 'how-title' }, 'How to use it'),
+      h('ol', { class: 'steps' },
+        step(1, 'Pick a business', 'Start at the risk register and choose one of five example businesses, each facing one main cyber threat.', '#/overview', 'Open the risk register'),
+        step(2, 'See the loss range', 'Read the expected loss a year and the 1-in-20 bad year, and the loss curve that shows the chance of losing more than any amount.', '#/scenario', 'See a loss curve'),
+        step(3, 'Compare controls', 'Tick fixes like MFA or offline backups on and off. The numbers update straight away, with each fix\'s cost and return.', '#/controls', 'Try the controls'),
+        step(4, 'Read the result', 'Get a one-page summary in plain sentences that you can print or save as a PDF for a budget discussion.', '#/report', 'Open a report'))),
+
+    h('section', { class: 'card home-section home-goal', 'aria-labelledby': 'goal-title' },
+      h('h2', { id: 'goal-title' }, 'The goal'),
+      h('p', {}, 'To put cyber risk in the same terms as every other business decision: ringgit. With an amount in hand, a small business can decide which risk to fix first, see whether a fix costs less than the loss it avoids, and justify the budget to a partner, a boss or a bank.'),
+      h('div', { class: 'honest' },
+        h('h3', {}, 'An honest note'),
+        h('p', {}, 'Berkira is a portfolio and learning project, not a commercial product or professional advice. The five businesses are fictional. Every input is either cited to a public source or labelled an assumption with its reason, and you can check each one in the dashboard. Where no Malaysian data exists, the range is an assumption.'))),
+
+    h('section', { class: 'home-cta', 'aria-labelledby': 'cta-title' },
+      h('h2', { id: 'cta-title' }, 'See it in ringgit'),
+      h('p', {}, 'Everything runs in your browser. No sign-up, no tracking, and nothing you do leaves the page.'),
+      h('a', { class: 'button primary big', href: '#/overview' }, 'Explore the dashboard')))];
+}
+
 // ---------- router ----------
 function parseRoute() {
-  const [, view = 'overview', id] = location.hash.replace(/^#/, '').split('/');
-  const valid = ['overview', 'scenario', 'controls', 'report', 'about'];
-  return { view: valid.includes(view) ? view : 'overview', id };
+  return parseHash(location.hash);
 }
 
 function render() {
   const route = parseRoute();
+  const isHome = route.view === 'home';
+  document.body.classList.toggle('is-home', isHome);
+  const main = $('#main');
+  if (isHome) {
+    $('#side').replaceChildren();
+    main.replaceChildren(...viewHome());
+    document.title = 'Berkira · Cyber risk in ringgit';
+    return;
+  }
+  if (!state.data) {
+    main.replaceChildren(state.error
+      ? h('div', { class: 'card' }, h('h2', {}, 'Could not start'), h('p', {}, state.error.message))
+      : h('p', { class: 'help' }, 'Loading the simulation…'));
+    return;
+  }
+  // Deep links without a company (#/scenario) use the current one.
   if (route.id && state.data.byScenario[route.id]) state.company = route.id;
   renderSide(route);
-  const main = $('#main');
   const id = state.company;
   const views = { overview: viewOverview, scenario: () => viewScenario(id), controls: () => viewControls(id), report: () => viewReport(id), about: viewAbout };
   main.replaceChildren(...views[route.view]());
   document.title = `Berkira · ${route.view === 'overview' ? 'Risk register' : route.view === 'about' ? 'How it works' : shortName(state.data.byScenario[id].company)}`;
 }
 
+// The homepage needs no data, so it shows at once; the dashboard renders when the data has loaded.
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); $('#main').focus({ preventScroll: true }); });
+render();
 load().then((data) => {
   state.data = data;
   state.company = data.scenarios[0].id;
-  window.addEventListener('hashchange', () => { render(); $('#main').focus(); });
   render();
 }).catch((err) => {
-  $('#main').replaceChildren(h('div', { class: 'card' }, h('h2', {}, 'Could not start'), h('p', {}, err.message)));
+  state.error = err;
+  render();
 });

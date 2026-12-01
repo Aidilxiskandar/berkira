@@ -115,3 +115,16 @@ export function joinAnd(items) {
   if (items.length <= 1) return items.join('');
   return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 }
+
+export const DASHBOARD_VIEWS = ['overview', 'scenario', 'controls', 'report', 'about'];
+
+/**
+ * Hash → route. An empty hash, '#' or '#/' is the homepage; '#/home' too.
+ * Every dashboard deep link (#/overview, #/scenario/<id>, ...) goes straight to the dashboard,
+ * and an unknown view falls back to the risk register, as before.
+ */
+export function parseHash(hash) {
+  const [, view = '', id] = String(hash ?? '').replace(/^#/, '').split('/');
+  if (view === '' || view === 'home') return { view: 'home', id: undefined };
+  return { view: DASHBOARD_VIEWS.includes(view) ? view : 'overview', id };
+}

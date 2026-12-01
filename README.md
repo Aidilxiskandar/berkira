@@ -34,7 +34,7 @@ Ransomware on the main office PC (illustrative)  (10,000 simulated years, seed 2
 ## Quick start
 
 ```bash
-npm test                    # 54 tests (engine, sourcing, controls, ROI, dashboard), no dependencies
+npm test                    # 55 tests (engine, sourcing, controls, ROI, dashboard), no dependencies
 npm run dev                 # build the dashboard into dist/ and open http://localhost:8787
 npm run run:example         # simulate the illustrative example
 npm run run:all             # summary table of the five sourced scenarios
@@ -72,7 +72,7 @@ Each input has a `basis`: a cited source (publisher, title, year, URL, date chec
 
 ## Dashboard
 
-`npm run dev` builds a static site into `dist/` and serves it locally. The pages:
+`npm run dev` builds a static site into `dist/` and serves it locally. It opens on a homepage that explains in plain language what Berkira is, how to use it in four steps and what it is for, with an "Explore the dashboard" button. Dashboard deep links (`#/overview`, `#/scenario/<id>`, ...) skip the homepage. The pages:
 
 - **Risk register:** all five companies, their expected loss and 1-in-20 year, the recommended controls and the return on them
 - **Scenario & curve:** a loss exceedance curve before and after controls, plus every input with its source or assumption
