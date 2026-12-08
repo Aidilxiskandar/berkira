@@ -2,6 +2,8 @@
 
 > *Berkira* (Malay): to calculate, to count the cost.
 
+**Live demo:** https://berkira.sme-compliance-toolkit.workers.dev (runs entirely in your browser, no data leaves the page)
+
 Berkira turns cyber risk into money. Instead of a red/amber/green heatmap, it answers the questions a business owner or board actually asks:
 
 - *How much could ransomware cost us this year?*
@@ -53,7 +55,7 @@ Requires Node 20+ (Python 3.10+ for the cross-check only).
 | 1. Engine | FAIR model, distributions, Monte Carlo, stats, tests, numpy cross-check | ✅ Done |
 | 2. Scenarios | Five Malaysian SME scenarios (ransomware, BEC, PDPA breach, POS outage, lost laptop), every number sourced or labelled an assumption, enforced by tests | ✅ Done |
 | 3. Controls & ROI | 11 controls with sourced costs and effects, paired before/after simulation, ROSI and payback per company, numpy cross-check of treated runs | ✅ Done |
-| 4. Dashboard | Browser app: risk register, loss exceedance curve before/after, live control picker with ROSI, printable executive report. No server, strict CSP | ✅ Done (not deployed yet) |
+| 4. Dashboard | Browser app: risk register, loss exceedance curve before/after, live control picker with ROSI, printable executive report. No server, strict CSP | ✅ Done ([live](https://berkira.sme-compliance-toolkit.workers.dev)) |
 | 5. Integrations | Inputs from PhishGuard (click rates), SME Compliance Toolkit (gaps), Home SOC Lab (incidents) | ⏳ |
 
 ## Scenarios
