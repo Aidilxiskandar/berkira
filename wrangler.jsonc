@@ -1,0 +1,9 @@
+{
+  // Static site on Cloudflare (Workers static assets). Only the curated dist/
+  // folder is published: `npm run build` assembles it, including _headers.
+  "name": "berkira",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    "directory": "./dist"
+  }
+}

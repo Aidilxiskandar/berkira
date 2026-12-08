@@ -13,6 +13,7 @@
     "crosscheck:all": "node tools/run-all.mjs --crosscheck && node tools/roi.mjs --crosscheck",
     "roi": "node tools/roi.mjs --rank",
     "build": "node tools/build-site.mjs",
-    "dev": "node tools/build-site.mjs && node tools/serve.mjs"
+    "dev": "node tools/build-site.mjs && node tools/serve.mjs",
+    "deploy": "node tools/build-site.mjs && npx --yes wrangler@4 deploy"
   }
 }
